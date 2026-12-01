@@ -4,6 +4,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { themeScript } from "@/config/theme";
 import { site } from "@/config/site";
 import { siteUrl } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -25,11 +26,18 @@ export const metadata: Metadata = {
   description: site.tagline,
 };
 
-export const viewport: Viewport = { themeColor: "white", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "white" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${jakarta.variable}`}>
+    <html
+      lang="en-IN"
+      className={`${inter.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a
           href="#main"

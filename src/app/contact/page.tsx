@@ -28,7 +28,7 @@ export default function ContactPage() {
   return (
     <>
       <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
-        <h1 className="max-w-5xl text-h1">
+        <h1 className="max-w-6xl text-hero">
           {sentences(contact.hero.title).map((s) => (
             <span key={s} className="md:block">
               {s}{" "}
@@ -47,7 +47,7 @@ export default function ContactPage() {
                 </p>
               ))}
             </div>
-            <div className="mt-8 rounded-card bg-surface p-6 shadow-card">
+            <div className="mt-8 rounded-card bg-mist p-7">
               <h2 className="text-h3">{contact.touch.title}</h2>
               {contact.touch.intro.map((p) => (
                 <p key={p} className="mt-2">

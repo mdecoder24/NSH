@@ -1,13 +1,13 @@
+import { lineBg } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
-import { Station } from "@/components/ui/Station";
 import { cn } from "@/lib/cn";
 
 export type FeatureListProps = {
   items: string[];
   line: RouteLine;
   columns?: 1 | 2;
-  /** Without the raised panel, for use inside another panel. */
-  bare?: boolean;
+  /** Inside a colour panel: inherits its text colour. */
+  onPanel?: boolean;
   className?: string;
 };
 
@@ -15,21 +15,31 @@ export function FeatureList({
   items,
   line,
   columns = 1,
-  bare,
+  onPanel,
   className,
 }: FeatureListProps) {
   return (
     <ul
       className={cn(
-        "grid content-center gap-x-10 gap-y-4",
+        "grid gap-x-16",
         columns === 2 && "md:grid-cols-2",
-        !bare && "rounded-card bg-surface p-6 shadow-card md:p-8",
         className,
       )}
     >
       {items.map((item) => (
-        <li key={item} className="flex gap-3.5 text-ink">
-          <Station line={line} className="mt-1" />
+        <li
+          key={item}
+          className={cn(
+            "flex gap-4 border-t py-4",
+            onPanel
+              ? "border-current/25 first:border-t-0"
+              : "border-line text-ink",
+          )}
+        >
+          <span
+            aria-hidden
+            className={cn("tick mt-1", onPanel ? "bg-current" : lineBg[line])}
+          />
           {item}
         </li>
       ))}

@@ -96,6 +96,17 @@ Context: Kushwant asked for a normal website with much less 3D.
 Decision: the WebGL renderer, its scenes and still renders, the curved photo wall, coverflow, tilting cards, glossy balls, raised buttons, parallax and scroll progress line are deleted. Heroes and pillar cards show real activity photos. One soft shadow scale, flat buttons, a short fade on scroll. D-021 structure and all copy unchanged.
 Rejected: keeping one 3D scene (the request was for a normal site).
 Chosen by: human (request), Claude Opus 5.5 (details)
+D-025 · Dark mode
+Date: 2026-12-01 · Status: Accepted (requested by Kushwant); dark palette needs sign-off
+Decision: tokens.css gains a second set of values under :root[data-theme="dark"]; components keep using the same tokens. A header toggle (client component ThemeToggle) saves the choice in localStorage; a small inline script in the root layout applies it before first paint. White (D-016) stays the default and the system setting is not followed. Security headers unchanged.
+Rejected: a theme package (not approved), per-component dark: classes (two palettes to maintain).
+Chosen by: human (request), Claude Opus 5.5 (details)
+D-026 · Redesign: rising bars
+Date: 2026-12-01 · Status: Proposed (full redesign requested by Kushwant; colours and look need sign-off). Supersedes D-017 and the layout half of D-021; narrows D-016 (the page stays white, but panels and the footer may be solid colour).
+Context: Kushwant rejected the flat card design outright. It looked like a template: small photos, one card grid, dots and lines, every section at one volume.
+Decision: one motif from the client logo, the slanted rising bar, used for pillar columns, photo crops, steps and the closing band. Palette taken from the logo (blue, gold, navy; green kept). Solid colour panels, one per pillar, with fixed fills in both themes. Larger type and photos, bento cards, typographic rows. The side section map becomes a sticky bar. Copy, order, forms and routes unchanged. Home shows the pillars in the hero, so EcosystemGraphic is replaced by RisingPillars.
+Rejected: 3D (D-024), stock photos, new fonts or packages.
+Chosen by: human (request), Claude Opus 5.5 (design)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy

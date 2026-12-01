@@ -11,21 +11,17 @@ import {
 import { about } from "@/content/about";
 import { Photo } from "@/components/gallery/Photo";
 import { Section } from "@/components/layout/Section";
-import { audienceIcons } from "@/components/sections/audienceIcons";
 import { RailPage } from "@/components/layout/RailPage";
 import { InfoGrid } from "@/components/sections/InfoGrid";
 import { CTABand } from "@/components/sections/CTABand";
-import { EcosystemGraphic } from "@/components/sections/EcosystemGraphic";
+import { RisingPillars } from "@/components/sections/RisingPillars";
+import { RowList } from "@/components/sections/RowList";
 import { Hero } from "@/components/sections/Hero";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { StackedSection } from "@/components/sections/StackedSection";
 import { StatementSection } from "@/components/sections/StatementSection";
 import { StepFlow } from "@/components/sections/StepFlow";
 import { photos } from "@/config/gallery";
-import { mentorship } from "@/content/mentorship";
-import { school } from "@/content/school";
-import { skillEconomy } from "@/content/skill-economy";
-import { skillupCircle } from "@/content/skillup-circle";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -56,19 +52,12 @@ export default function AboutPage() {
             item={photos.classroom}
             priority
             ratio="aspect-[4/3]"
-            sizes="(min-width: 1280px) 1232px, 100vw"
+            sizes="(min-width: 1024px) 45vw, 100vw"
           />
         }
       />
       <Section ruled>
-        <EcosystemGraphic
-          summaries={{
-            school: school.hero.label,
-            mentorship: mentorship.hero.label,
-            circle: skillupCircle.hero.label,
-            economy: skillEconomy.hero.title,
-          }}
-        />
+        <RisingPillars />
       </Section>
       <RailPage
         line="school"
@@ -89,8 +78,8 @@ export default function AboutPage() {
           media={
             <Photo
               item={photos.interaction}
-              sizes="(min-width: 1280px) 960px, 100vw"
-              ratio="aspect-[3/2] md:aspect-[2/1]"
+              sizes="(min-width: 1024px) 620px, 100vw"
+              ratio="aspect-[4/3] lg:aspect-square"
             />
           }
         />
@@ -107,8 +96,8 @@ export default function AboutPage() {
           media={
             <Photo
               item={photos.lecture}
-              sizes="(min-width: 1280px) 960px, 100vw"
-              ratio="aspect-[3/2] md:aspect-[2/1]"
+              sizes="(min-width: 1024px) 620px, 100vw"
+              ratio="aspect-[4/3] lg:aspect-square"
             />
           }
         />
@@ -116,11 +105,7 @@ export default function AboutPage() {
           <StepFlow steps={about.approach.cards} line="school" />
         </StackedSection>
         <StackedSection content={about.serve} line="school">
-          <InfoGrid
-            cards={about.serve.cards}
-            icons={audienceIcons}
-            line="school"
-          />
+          <RowList cards={about.serve.cards} />
         </StackedSection>
         <SplitSection
           content={about.longTerm}
@@ -128,8 +113,8 @@ export default function AboutPage() {
           media={
             <Photo
               item={photos.auditorium}
-              sizes="(min-width: 1280px) 960px, 100vw"
-              ratio="aspect-[3/2] md:aspect-[2/1]"
+              sizes="(min-width: 1024px) 620px, 100vw"
+              ratio="aspect-[4/3] lg:aspect-square"
             />
           }
         />

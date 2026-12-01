@@ -50,7 +50,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
 
   return (
     <>
-      <div className="hidden gap-8 lg:grid lg:grid-cols-[1fr_1.1fr]">
+      <div className="hidden lg:grid lg:grid-cols-[1fr_1.2fr]">
         <div
           role="tablist"
           aria-orientation="vertical"
@@ -77,17 +77,10 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
                 className={cn(
                   "flex w-full items-center gap-4 rounded-card px-4 py-3.5 text-left font-display text-h4 font-bold transition duration-300",
                   selected
-                    ? "bg-mist text-primary"
-                    : "text-muted hover:translate-x-1 hover:text-ink",
+                    ? "bg-fill-school text-onfill"
+                    : "text-ink hover:bg-mist",
                 )}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "h-7 w-1.5 rounded-full",
-                    selected ? "bg-accent" : "bg-line",
-                  )}
-                />
                 {Icon ? (
                   <Icon
                     size={24}
@@ -109,9 +102,9 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
             aria-labelledby={`area-tab-${i}`}
             tabIndex={0}
             hidden={i !== active}
-            className="self-start rounded-card border border-line p-8"
+            className="panel self-stretch rounded-card bg-fill-school p-8 lg:p-10"
           >
-            <FeatureList items={area.items} line="school" bare />
+            <FeatureList items={area.items} line="school" onPanel />
           </div>
         ))}
       </div>
@@ -142,7 +135,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
                 />
               </summary>
               <div className="pb-6">
-                <FeatureList items={area.items} line="school" bare />
+                <FeatureList items={area.items} line="school" />
               </div>
             </details>
           );

@@ -1,32 +1,42 @@
-/* Design tokens. Palette: D-014 (provisional). White canvas: D-016. */
+/* Design tokens. Palette from the client logo: D-026. White canvas: D-016. */
 @theme {
   --color-canvas: #ffffff;
   --color-surface: #ffffff;
   --color-mist: #f5f7fa;
   --color-line: #dce1e9;
   --color-edge: #7b879b;
-  --color-ink: #0f172a;
+  --color-ink: #0b1730;
   --color-copy: #334155;
   --color-muted: #526077;
-  --color-primary: #1e2a78;
-  --color-primary-deep: #141c54;
-  --color-accent: #f59e0b;
-  --color-growth: #16a34a;
+  --color-primary: #1553a8;
+  --color-primary-deep: #0c3472;
+  --color-accent: #f7a91b;
+  --color-growth: #0f7a45;
   --color-danger: #b42318;
+  /* Panel fills keep their colour in both themes. */
+  --color-fill-school: #1553a8;
+  --color-fill-mentorship: #f7b32b;
+  --color-fill-circle: #0d6b3d;
+  --color-fill-economy: #0b1f4b;
+  --color-onfill: #f8fafc;
+  --color-onfill-dark: #0b1730;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.5rem, 1.35rem + 4.9vw, 5.25rem);
-  --text-display--line-height: 1.03;
-  --text-display--letter-spacing: -0.035em;
-  --text-h1: clamp(2.125rem, 1.6rem + 2.1vw, 3.125rem);
+  --text-hero: clamp(2.5rem, 1rem + 4vw, 4.5rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.04em;
+  --text-display: clamp(3.25rem, 15.6vw, 14.1rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.05em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
   --text-h1--line-height: 1.07;
   --text-h1--letter-spacing: -0.03em;
-  --text-h2: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+  --text-h2: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
   --text-h2--line-height: 1.12;
   --text-h2--letter-spacing: -0.025em;
-  --text-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --text-h3--line-height: 1.25;
   --text-h3--letter-spacing: -0.015em;
   --text-h4: 1.0625rem;
@@ -38,11 +48,36 @@
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
-  --radius-card: 0.875rem;
-  --radius-control: 0.375rem;
+  --radius-card: 0.25rem;
+  --radius-control: 0.25rem;
   /* Flat: D-024. */
   --shadow-card:
     0 1px 2px rgb(20 28 84 / 0.05), 0 4px 16px rgb(20 28 84 / 0.06);
   --shadow-lift:
     0 2px 4px rgb(20 28 84 / 0.06), 0 12px 28px rgb(20 28 84 / 0.1);
+}
+
+/* Dark theme: D-025. Same roles, so components need no dark variants. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-fill-school: #164f9e;
+  --color-fill-economy: #142a5e;
+  --color-canvas: #0b1220;
+  --color-surface: #121b2e;
+  --color-mist: #1a2540;
+  --color-line: #28354f;
+  --color-edge: #7486a6;
+  --color-ink: #f1f5f9;
+  --color-copy: #cbd5e1;
+  --color-muted: #9fb0c9;
+  --color-primary: #78a9ff;
+  --color-primary-deep: #a6c8ff;
+  --color-accent: #fbb03b;
+  --color-growth: #4ade80;
+  --color-danger: #ff9b90;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 12px 28px rgb(0 0 0 / 0.4);
 }

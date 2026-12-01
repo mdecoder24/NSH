@@ -26,14 +26,15 @@ export function StackedSection({
         title={content.title}
         intro={content.intro}
         line={line}
+        wide
       />
-      <div className="mt-8 grid gap-5">
+      <div className="mt-10 grid gap-5 md:mt-12">
         {children}
         {content.items.length ? (
           <FeatureList items={content.items} line={line} columns={2} />
         ) : null}
       </div>
-      <Outro lines={content.outro} line={line} />
+      <Outro lines={content.outro} />
       {content.buttons.length ? (
         <CtaButtons labels={content.buttons} className="mt-8" />
       ) : null}

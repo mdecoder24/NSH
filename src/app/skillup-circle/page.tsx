@@ -3,12 +3,9 @@ import { Photo } from "@/components/gallery/Photo";
 import {
   Award,
   Briefcase,
-  Building2,
   CalendarDays,
   Compass,
   FolderKanban,
-  GraduationCap,
-  Handshake,
   Lightbulb,
   Network,
   Rocket,
@@ -25,7 +22,6 @@ import { StackedSection } from "@/components/sections/StackedSection";
 import { StatementSection } from "@/components/sections/StatementSection";
 import { StepFlow } from "@/components/sections/StepFlow";
 import { TierList } from "@/components/sections/TierList";
-import { Reveal } from "@/components/ui/Reveal";
 import { memberIcons } from "@/components/sections/memberIcons";
 import { pageMetadata } from "@/lib/seo";
 
@@ -46,7 +42,7 @@ export default function SkillUpCirclePage() {
         media={
           <Photo
             item={photos.audience}
-            sizes="(min-width: 1024px) 560px, 100vw"
+            sizes="(min-width: 1024px) 45vw, 100vw"
             priority
           />
         }
@@ -67,26 +63,25 @@ export default function SkillUpCirclePage() {
         <StatementSection content={skillupCircle.why} line="circle" />
         <StackedSection content={skillupCircle.members} line="circle">
           <InfoGrid
-            columns={3}
             icons={memberIcons}
             cards={skillupCircle.members.cards}
             line="circle"
           />
         </StackedSection>
         <Section id={idea.id} ruled>
-          <Reveal className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="rise grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="text-h2">{idea.title}</h2>
               <p className="mt-4 text-lead font-medium text-ink">
                 {idea.intro[0]}
               </p>
               <p className="mt-12">{idea.intro[1]}</p>
-              <blockquote className="mt-4 max-w-4xl border-l-8 border-growth pl-6 font-display text-h3 font-semibold text-ink md:pl-8">
+              <blockquote className="mt-4 max-w-4xl font-display text-h3 font-bold text-ink">
                 {idea.intro[2]}
               </blockquote>
             </div>
             <ProfessionNetwork />
-          </Reveal>
+          </div>
         </Section>
         <StackedSection content={skillupCircle.benefits} line="circle">
           <InfoGrid
@@ -109,10 +104,7 @@ export default function SkillUpCirclePage() {
           <StepFlow steps={skillupCircle.steps.cards} line="circle" />
         </StackedSection>
         <StackedSection content={skillupCircle.membership} line="circle">
-          <TierList
-            cards={skillupCircle.membership.cards}
-            icons={[GraduationCap, Briefcase, Handshake, Rocket, Building2]}
-          />
+          <TierList cards={skillupCircle.membership.cards} />
         </StackedSection>
         <StackedSection content={skillupCircle.values} line="circle">
           <InfoGrid
@@ -127,8 +119,8 @@ export default function SkillUpCirclePage() {
           media={
             <Photo
               item={photos.auditorium}
-              sizes="(min-width: 1280px) 960px, 100vw"
-              ratio="aspect-[3/2] md:aspect-[2/1]"
+              sizes="(min-width: 1024px) 620px, 100vw"
+              ratio="aspect-[4/3] lg:aspect-square"
             />
           }
         />

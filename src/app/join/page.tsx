@@ -21,7 +21,7 @@ export default function JoinPage() {
             <p key={p}>{p}</p>
           ))}
           {membership.outro.map((p) => (
-            <p key={p} className="border-l-4 border-growth pl-4 text-ink">
+            <p key={p} className="font-semibold text-ink">
               {p}
             </p>
           ))}

@@ -225,7 +225,6 @@ test("the section map jumps to a section and marks it", async ({ page }) => {
     await page.goto("/school-skill-development", { waitUntil: "load" });
     await page.waitForTimeout(800);
     const map = page.getByRole("navigation", { name: "On this page" });
-    if (width < 1280) await map.locator("summary").click();
     const link = map
       .getByRole("link", { name: "How Our Programs Work" })
       .locator("visible=true");
@@ -237,21 +236,99 @@ test("the section map jumps to a section and marks it", async ({ page }) => {
   }
 });
 
-test("the Bharat 2047 chip leads to its section", async ({ page }) => {
+test("Bharat 2047 names the whole community", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  const section = page.locator("#bharat-2047");
+  await expect(
+    section.getByRole("heading", { level: 2, name: "Bharat 2047" }),
+  ).toBeVisible();
+  await expect(section.getByRole("listitem")).toHaveCount(8);
+});
+
+test("hero text and pillar columns never overlap", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [360, 1440]) {
+  for (const width of [1024, 1152, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/", { waitUntil: "load" });
-    await page.getByRole("link", { name: "Bharat 2047" }).click();
-    const section = page.locator("#bharat-2047");
-    await expect(
-      section.getByRole("heading", { level: 2, name: "Bharat 2047" }),
-    ).toBeInViewport();
-    await expect(section.getByRole("listitem")).toHaveCount(8);
-    const still = section.locator("img").first();
-    await still.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() => still.evaluate((i: HTMLImageElement) => i.naturalWidth))
-      .toBeGreaterThan(0);
+    const hits = await page.evaluate(() => {
+      const rect = (e: Element) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        return r.getBoundingClientRect();
+      };
+      const text = [
+        ...document.querySelectorAll("h1 > span"),
+        ...document.querySelectorAll("h1 ~ p, h1 ~ div > a"),
+      ].map(rect);
+      const bars = [...document.querySelectorAll("main ul.grid-cols-4 a")]
+        .slice(0, 4)
+        .map((e) => e.getBoundingClientRect());
+      return text.flatMap((a) =>
+        bars.filter(
+          (b) =>
+            a.left < b.right &&
+            a.right > b.left &&
+            a.top < b.bottom &&
+            a.bottom > b.top,
+        ),
+      ).length;
+    });
+    expect(hits, String(width)).toBe(0);
+  }
+});
+
+for (const path of paths) {
+  test(`${path} in dark mode has no contrast problems`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path, { waitUntil: "load" });
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      const axe = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(
+        axe.violations.map(
+          (v) =>
+            `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`,
+        ),
+      ).toEqual([]);
+      const white = await page.evaluate(() =>
+        [...document.querySelectorAll("body, body *")]
+          .filter(
+            (e) => getComputedStyle(e).backgroundColor === "rgb(255, 255, 255)",
+          )
+          .map((e) => e.outerHTML.slice(0, 90)),
+      );
+      expect(white).toEqual([]);
+    }
+  });
+}
+
+test("dark mode starts off, switches on, and is remembered", async ({
+  page,
+}) => {
+  for (const width of [360, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/", { waitUntil: "load" });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(800);
+    const toggle = page.getByRole("button", { name: "Dark mode" });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("body")).toHaveCSS(
+      "background-color",
+      "rgb(11, 18, 32)",
+    );
+    await page.goto("/contact", { waitUntil: "load" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBeLessThanOrEqual(0);
   }
 });

@@ -1,5 +1,4 @@
 import { memberIcons } from "@/components/sections/memberIcons";
-import { Reveal } from "@/components/ui/Reveal";
 
 const size = 560;
 const centre = size / 2;
@@ -23,11 +22,11 @@ const nodes = memberIcons.map((Icon, i) => {
 /** Decorative drawing of twelve professions meeting in one circle; the member cards carry the text. */
 export function ProfessionNetwork() {
   return (
-    <Reveal>
+    <div>
       <svg
         viewBox={`0 0 ${size} ${size}`}
         aria-hidden
-        className="route-draw mx-auto w-full max-w-xl"
+        className="mx-auto w-full max-w-xl"
       >
         <circle
           cx={centre}
@@ -44,7 +43,7 @@ export function ProfessionNetwork() {
             d={`M${inner.x} ${inner.y} L${outer.x} ${outer.y}`}
             className={tone}
             stroke="currentColor"
-            strokeWidth={6}
+            strokeWidth={4}
           />
         ))}
         {nodes.map(({ key, tone, outer, Icon }) => (
@@ -53,10 +52,10 @@ export function ProfessionNetwork() {
               cx={outer.x}
               cy={outer.y}
               r={36}
-              fill="white"
+              fill="var(--color-canvas)"
               className={tone}
               stroke="currentColor"
-              strokeWidth={6}
+              strokeWidth={4}
             />
             <Icon
               x={outer.x - 16}
@@ -72,7 +71,7 @@ export function ProfessionNetwork() {
           cx={centre}
           cy={centre}
           r={78}
-          fill="white"
+          fill="var(--color-canvas)"
           className="text-ink"
           stroke="currentColor"
           strokeWidth={8}
@@ -96,6 +95,6 @@ export function ProfessionNetwork() {
           Circle
         </text>
       </svg>
-    </Reveal>
+    </div>
   );
 }

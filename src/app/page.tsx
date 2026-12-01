@@ -1,4 +1,3 @@
-import { ArrowDown } from "lucide-react";
 import { about } from "@/content/about";
 import { contact } from "@/content/contact";
 import { mentorship } from "@/content/mentorship";
@@ -9,17 +8,14 @@ import { ActivityCarousel } from "@/components/gallery/ActivityCarousel";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ArrowLink } from "@/components/sections/ArrowLink";
-import { InfoGrid } from "@/components/sections/InfoGrid";
-import { audienceIcons } from "@/components/sections/audienceIcons";
 import { BharatSection } from "@/components/sections/BharatSection";
 import { CTABand } from "@/components/sections/CTABand";
-import { EcosystemGraphic } from "@/components/sections/EcosystemGraphic";
 import { PillarGrid } from "@/components/sections/PillarGrid";
+import { RisingPillars } from "@/components/sections/RisingPillars";
+import { RowList } from "@/components/sections/RowList";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { Photo } from "@/components/gallery/Photo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { photos } from "@/config/gallery";
-import { bharatHeading, ctaHref } from "@/config/site";
+import { ctaHref } from "@/config/site";
 import { getGallery } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/seo";
 import { sentences } from "@/lib/sentences";
@@ -32,13 +28,6 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-const summaries = {
-  school: school.hero.label,
-  mentorship: mentorship.hero.label,
-  circle: skillupCircle.hero.label,
-  economy: skillEconomy.hero.title,
-};
-
 const pillarText = {
   school: [school.hero.title, school.hero.intro[1] ?? ""],
   mentorship: [mentorship.hero.title, mentorship.hero.intro[3] ?? ""],
@@ -50,31 +39,19 @@ export default async function HomePage() {
   const gallery = await getGallery();
   return (
     <>
-      <Container className="grid items-center gap-x-12 gap-y-10 pt-10 pb-6 md:pt-16 md:pb-10 lg:grid-cols-[1.15fr_1fr]">
-        <div>
-          <a
-            href="#bharat-2047"
-            className="mb-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line px-5 font-semibold text-ink transition hover:border-ink"
-          >
-            <span aria-hidden className="flex gap-1">
-              <span className="size-2.5 rounded-full bg-accent" />
-              <span className="size-2.5 rounded-full bg-primary" />
-              <span className="size-2.5 rounded-full bg-growth" />
-            </span>
-            {bharatHeading}
-            <ArrowDown size={18} strokeWidth={2} aria-hidden />
-          </a>
-          <h1 className="text-h1">
+      <Container className="relative pt-12 lg:min-h-[46rem] lg:pt-16">
+        <div className="relative lg:pointer-events-none lg:z-10">
+          <h1 className="text-hero">
             {sentences(about.intro.title).map((s) => (
               <span key={s} className="block">
                 {s}{" "}
               </span>
             ))}
           </h1>
-          <p className="enter-up mt-7 max-w-xl text-lead text-ink">
+          <p className="enter-up mt-6 max-w-md text-lead text-ink xl:max-w-lg">
             {about.intro.intro[0]}
           </p>
-          <div className="enter-up mt-9 flex flex-col gap-4 sm:flex-row">
+          <div className="enter-up mt-8 flex flex-col gap-3 sm:flex-row lg:pointer-events-auto lg:w-fit">
             <ButtonLink href={ctaHref("Partner With Us")}>
               Partner With Us
             </ButtonLink>
@@ -86,30 +63,28 @@ export default async function HomePage() {
             </ButtonLink>
           </div>
         </div>
-        <Photo
-          item={photos.audience}
-          sizes="(min-width: 1024px) 600px, 100vw"
+        <RisingPillars
           priority
+          className="mt-12 lg:absolute lg:inset-x-6 lg:bottom-0 lg:mt-0"
         />
       </Container>
+
       <BharatSection />
 
       <Section ruled>
-        <h2 className="rise mb-12 max-w-4xl text-h2">{about.intro.intro[5]}</h2>
-        <EcosystemGraphic summaries={summaries} />
-      </Section>
-
-      <Section ruled>
+        <h2 className="rise mb-12 max-w-6xl text-h1 md:mb-16">
+          {about.intro.intro[5]}
+        </h2>
         <PillarGrid text={pillarText} />
       </Section>
 
-      <Section ruled>
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <section className="overflow-x-clip pb-16 md:pb-24">
+        <Container className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <SectionHeading title="Our Activities & Impact" line="school" />
           <ArrowLink href="/activities">Activities</ArrowLink>
-        </div>
+        </Container>
         <ActivityCarousel items={gallery} label="Our Activities & Impact" />
-      </Section>
+      </section>
 
       <Section ruled>
         <SectionHeading
@@ -117,13 +92,10 @@ export default async function HomePage() {
           title={about.serve.title}
           intro={about.serve.intro}
           line="school"
-          className="mb-8"
+          wide
+          className="mb-10 md:mb-12"
         />
-        <InfoGrid
-          line="school"
-          cards={about.serve.cards}
-          icons={audienceIcons}
-        />
+        <RowList cards={about.serve.cards} />
       </Section>
 
       <CTABand

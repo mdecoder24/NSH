@@ -1,5 +1,5 @@
+import { lineBg } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
-import { Station } from "@/components/ui/Station";
 import { cn } from "@/lib/cn";
 
 export type SectionHeadingProps = {
@@ -7,6 +7,8 @@ export type SectionHeadingProps = {
   title: string;
   intro?: string[];
   line: RouteLine;
+  /** Title on the left, introduction on the right. */
+  wide?: boolean;
   className?: string;
 };
 
@@ -15,22 +17,37 @@ export function SectionHeading({
   title,
   intro = [],
   line,
+  wide,
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("rise max-w-3xl", className)}>
-      {label && label !== title ? (
-        <p className="mb-4 flex items-center gap-2.5 font-medium text-muted">
-          <Station line={line} />
-          {label}
-        </p>
+    <div
+      className={cn(
+        "rise",
+        wide &&
+          intro.length > 0 &&
+          "grid gap-x-16 gap-y-5 lg:grid-cols-[1.35fr_1fr] lg:items-end",
+        className,
+      )}
+    >
+      <div className={wide ? "max-w-4xl" : undefined}>
+        {label && label !== title ? (
+          <p className="mb-4 flex items-center gap-3 font-semibold text-muted">
+            <span aria-hidden className={cn("tick", lineBg[line])} />
+            {label}
+          </p>
+        ) : null}
+        <h2 className="text-h2">{title}</h2>
+      </div>
+      {intro.length ? (
+        <div className={cn("space-y-3", !wide && "mt-5")}>
+          {intro.map((p) => (
+            <p key={p} className="text-lead">
+              {p}
+            </p>
+          ))}
+        </div>
       ) : null}
-      <h2 className="text-h2">{title}</h2>
-      {intro.map((p) => (
-        <p key={p} className="mt-4">
-          {p}
-        </p>
-      ))}
     </div>
   );
 }

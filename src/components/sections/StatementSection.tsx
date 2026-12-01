@@ -2,24 +2,18 @@ import type { SectionContent } from "@/content/types";
 import { Section } from "@/components/layout/Section";
 import { CtaButtons } from "@/components/sections/CtaButtons";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { lineBg } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
-import { cn } from "@/lib/cn";
 
 export type StatementSectionProps = {
   content: SectionContent;
   line: RouteLine;
 };
 
-/** One idea in a raised panel: heading on the left, its paragraphs on the right. */
+/** One idea set large: heading on the left, its paragraphs on the right. */
 export function StatementSection({ content, line }: StatementSectionProps) {
   return (
     <Section id={content.id} ruled>
-      <div className="relative grid gap-6 overflow-hidden rounded-card border border-line bg-surface p-6 md:p-10 lg:grid-cols-2 lg:gap-12">
-        <span
-          aria-hidden
-          className={cn("draw-x absolute inset-x-0 top-0 h-1.5", lineBg[line])}
-        />
+      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <SectionHeading
             label={content.label}
@@ -32,7 +26,14 @@ export function StatementSection({ content, line }: StatementSectionProps) {
         </div>
         <div className="space-y-4">
           {content.intro.map((p, i) => (
-            <p key={p} className={i === 0 ? "text-lead text-ink" : undefined}>
+            <p
+              key={p}
+              className={
+                i === 0
+                  ? "font-display text-h3 font-semibold text-ink"
+                  : undefined
+              }
+            >
               {p}
             </p>
           ))}

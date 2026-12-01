@@ -2,9 +2,13 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ctaHref } from "@/config/site";
 import { cn } from "@/lib/cn";
 
-export type CtaButtonsProps = { labels: string[]; className?: string };
+export type CtaButtonsProps = {
+  labels: string[];
+  panel?: boolean;
+  className?: string;
+};
 
-export function CtaButtons({ labels, className }: CtaButtonsProps) {
+export function CtaButtons({ labels, panel, className }: CtaButtonsProps) {
   return (
     <div
       className={cn("flex flex-col gap-3 sm:flex-row sm:flex-wrap", className)}
@@ -13,7 +17,15 @@ export function CtaButtons({ labels, className }: CtaButtonsProps) {
         <ButtonLink
           key={label}
           href={ctaHref(label)}
-          variant={i === 0 ? "primary" : "secondary"}
+          variant={
+            panel
+              ? i === 0
+                ? "panel"
+                : "panelLine"
+              : i === 0
+                ? "primary"
+                : "secondary"
+          }
         >
           {label}
         </ButtonLink>

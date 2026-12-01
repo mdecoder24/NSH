@@ -13,26 +13,30 @@ export type SplitSectionProps = {
   media: ReactNode;
 };
 
-/** Heading, a wide photo, then the list. */
+/** A large slanted photo beside the text; sides alternate down the page. */
 export function SplitSection({ content, line, media }: SplitSectionProps) {
   return (
-    <Section id={content.id} ruled>
-      <SectionHeading
-        label={content.label}
-        title={content.title}
-        intro={content.intro}
-        line={line}
-      />
-      <div className="mt-8 grid gap-5">
-        {media}
-        {content.items.length ? (
-          <FeatureList items={content.items} line={line} columns={2} />
-        ) : null}
+    <Section id={content.id} ruled className="split">
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-start">
+        <div className="split-media slant rise max-lg:!order-none lg:sticky lg:top-40">
+          {media}
+        </div>
+        <div>
+          <SectionHeading
+            label={content.label}
+            title={content.title}
+            intro={content.intro}
+            line={line}
+          />
+          {content.items.length ? (
+            <FeatureList items={content.items} line={line} className="mt-8" />
+          ) : null}
+          <Outro lines={content.outro} />
+          {content.buttons.length ? (
+            <CtaButtons labels={content.buttons} className="mt-8" />
+          ) : null}
+        </div>
       </div>
-      <Outro lines={content.outro} line={line} />
-      {content.buttons.length ? (
-        <CtaButtons labels={content.buttons} className="mt-8" />
-      ) : null}
     </Section>
   );
 }

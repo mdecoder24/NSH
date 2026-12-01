@@ -1,6 +1,7 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
+import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Caption } from "@/components/gallery/Caption";
 import { Photo } from "@/components/gallery/Photo";
@@ -13,7 +14,7 @@ export function ActivityCarousel({ items, label }: ActivityCarouselProps) {
   const [viewport, api] = useEmblaCarousel({ align: "center", loop: true });
 
   const control =
-    "rounded-full border border-line bg-canvas transition text-ink hover:bg-primary hover:text-canvas inline-flex size-12 items-center justify-center";
+    "rounded-control border border-line bg-canvas transition text-ink hover:bg-primary hover:text-canvas inline-flex size-12 items-center justify-center";
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}>
       <div ref={viewport} className="overflow-hidden pb-8">
@@ -24,13 +25,16 @@ export function ActivityCarousel({ items, label }: ActivityCarouselProps) {
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${items.length}`}
-              className="relative min-w-0 shrink-0 basis-[82%] px-2 sm:basis-[60%] lg:basis-[46%]"
+              className="shrink-0 px-1.5"
             >
-              <div>
+              <div
+                style={{ "--ratio": item.width / item.height } as CSSProperties}
+                className="[&>.photo]:aspect-(--ratio) [&>.photo]:max-w-[88vw]"
+              >
                 <Photo
                   item={item}
                   sizes="(min-width: 1024px) 520px, (min-width: 640px) 60vw, 86vw"
-                  ratio="aspect-[3/2]"
+                  ratio="h-64 sm:h-80 lg:h-112"
                 />
                 <Caption item={item} />
               </div>
@@ -38,7 +42,7 @@ export function ActivityCarousel({ items, label }: ActivityCarouselProps) {
           ))}
         </div>
       </div>
-      <div className="flex justify-center gap-3">
+      <div className="mx-auto flex max-w-7xl gap-2 px-4 md:px-6">
         <button
           type="button"
           aria-label="Previous photo"

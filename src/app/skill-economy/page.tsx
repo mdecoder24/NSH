@@ -43,12 +43,12 @@ export default function SkillEconomyPage() {
         media={
           <Photo
             item={photos.interaction}
-            sizes="(min-width: 1024px) 560px, 100vw"
+            sizes="(min-width: 1024px) 45vw, 100vw"
             priority
           />
         }
       />
-      <Container className="pb-16 md:pb-24">
+      <Container className="pb-16 md:pb-20">
         <JourneyArrow />
       </Container>
       <RailPage
@@ -67,8 +67,8 @@ export default function SkillEconomyPage() {
           media={
             <Photo
               item={photos.programming}
-              sizes="(min-width: 1280px) 960px, 100vw"
-              ratio="aspect-[3/2] md:aspect-[2/1]"
+              sizes="(min-width: 1024px) 620px, 100vw"
+              ratio="aspect-[4/3] lg:aspect-square"
             />
           }
         />
@@ -109,8 +109,8 @@ export default function SkillEconomyPage() {
           media={
             <Photo
               item={photos.boardroom}
-              sizes="(min-width: 1280px) 960px, 100vw"
-              ratio="aspect-[3/2] md:aspect-[2/1]"
+              sizes="(min-width: 1024px) 620px, 100vw"
+              ratio="aspect-[4/3] lg:aspect-square"
             />
           }
         />

@@ -11,7 +11,7 @@
 - **Current phase:** Phase 1, code complete and awaiting human review
 - **Current task:** F-01 to P-21 in REVIEW (one-task rule and feature-branch rule waived by Kushwant for this run)
 - **Next task:** P-22 (Lighthouse not yet run), then P-23
-- **Branch:** `main` (committed by Kushwant up to 57006e0; flat design, D-024, uncommitted)
+- **Branch:** `main` (committed by Kushwant up to f60ac18; dark mode D-025 and redesign D-026 uncommitted)
 - **Live URL:** none yet · **Preview URL:** none yet
 
 ## What exists right now
@@ -44,9 +44,13 @@
 - Don't invent stats or testimonials — the client explicitly wants authenticity.
 
 ## Last session summary
-Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 44 browser tests pass, including axe at 360, 768 and 1280 px.
+Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 57 browser tests pass, including axe at 360, 768 and 1280 px.
 
 Flat design (D-024, requested): all 3D from D-019, D-020 and D-023 removed; it remains in git at 57006e0. Photos in heroes and pillar cards, flat buttons, short fade on scroll.
+
+Redesign (D-026, needs sign-off): rising-bar motif and colours from the client logo, solid pillar panels, RisingPillars, RowList, sticky section bar. Removed EcosystemGraphic, Station, IconBadge, Reveal; ARCHITECTURE and CLAUDE section 5 still name some of these, and `motion` may now be unused. 57 browser tests.
+
+Dark mode (D-025): tokens under `[data-theme="dark"]`, header toggle, saved per browser; white is the default. 56 browser tests pass, including axe in dark on every route at 360 and 1280 px. Palette needs sign-off.
 
 Bharat 2047 section on Home (D-023, now flat): photo, blueprint copy, community row; wording needs client sign-off. 44 of 44 browser tests passed, but B-005 is intermittent and still open.
 

@@ -14,9 +14,10 @@ export const lineBg: Record<RouteLine, string> = {
   economy: "bg-ink",
 };
 
-export const lineBorder: Record<RouteLine, string> = {
-  school: "border-primary",
-  mentorship: "border-accent",
-  circle: "border-growth",
-  economy: "border-ink",
+/** Solid panels (D-026). */
+export const linePanel: Record<RouteLine, string> = {
+  school: "panel bg-fill-school",
+  mentorship: "panel panel-mentorship bg-fill-mentorship",
+  circle: "panel bg-fill-circle",
+  economy: "panel bg-fill-economy",
 };

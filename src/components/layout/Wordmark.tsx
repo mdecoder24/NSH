@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/cn";
+
+export type WordmarkProps = { onFill?: boolean };
 
 /** Client logo (D-022): traced symbol plus the name in the approved spelling, set as a logotype. */
-export function Wordmark() {
+export function Wordmark({ onFill }: WordmarkProps) {
   return (
     <Link
       href="/"
@@ -27,10 +30,13 @@ export function Wordmark() {
           textLength={148}
           lengthAdjust="spacingAndGlyphs"
           fontSize={23}
-          className="fill-current font-display font-extrabold text-ink"
+          className={cn(
+            "fill-current font-display font-extrabold",
+            onFill ? "text-onfill" : "text-ink",
+          )}
         >
           Nova
-          <tspan className="fill-current text-accent">Skill</tspan>
+          <tspan className="fill-current text-fill-mentorship">Skill</tspan>
           Hub
         </text>
       </svg>
