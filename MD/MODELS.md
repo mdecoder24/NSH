@@ -28,6 +28,7 @@
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | F-01 to P-21 | Built, awaiting review | B-001 to B-003 |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-019 3D pass | Built, awaiting review | B-004 |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-020 depth and motion | Built, awaiting review | — |
+| 2026-12-01 | Claude Opus 5.5 via Claude Code | D-021 structure, D-022 logo | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 (claude.ai) | DOCS | 15 docs created from NSH Blueprint | — |
 
 ## Model scorecard (fill in as you learn)

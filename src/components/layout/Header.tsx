@@ -8,7 +8,7 @@ import { nav } from "@/config/site";
 export function Header() {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-line bg-canvas">
-      <Container className="flex h-18 items-center justify-between gap-6">
+      <Container className="flex h-18 items-center justify-between gap-4 xl:gap-6">
         <Wordmark />
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-6 xl:gap-8">

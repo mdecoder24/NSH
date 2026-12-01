@@ -220,3 +220,21 @@ test("no sideways scroll on a phone with motion on", async ({ page }) => {
     ).toBeLessThanOrEqual(0);
   }
 });
+
+test("the section map jumps to a section and marks it", async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/school-skill-development", { waitUntil: "load" });
+    await page.waitForTimeout(800);
+    const map = page.getByRole("navigation", { name: "On this page" });
+    if (width < 1280) await map.locator("summary").click();
+    const link = map
+      .getByRole("link", { name: "How Our Programs Work" })
+      .locator("visible=true");
+    await link.click();
+    await expect(page.locator("#how-it-works")).toBeInViewport();
+    await expect(
+      map.locator('a[href="#how-it-works"][aria-current="location"]').first(),
+    ).toBeAttached();
+  }
+});

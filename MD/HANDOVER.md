@@ -11,7 +11,7 @@
 - **Current phase:** Phase 1, code complete and awaiting human review
 - **Current task:** F-01 to P-21 in REVIEW (one-task rule and feature-branch rule waived by Kushwant for this run)
 - **Next task:** P-22 (Lighthouse not yet run), then P-23
-- **Branch:** `main` (uncommitted)
+- **Branch:** `main` (site committed by Kushwant in cf3448c and 3f7c145; logo and section-map test uncommitted)
 - **Live URL:** none yet · **Preview URL:** none yet
 
 ## What exists right now
@@ -34,7 +34,7 @@
 | Q8 | Social media links | Footer |
 | Q9 | SkillUp Circle fees/benefits (only needed for Phase 2) | Phase 2 unlock |
 | Q10 | The blueprint's Skill Economy section 5 stops mid-sentence ("…talent beyond major"). Send the rest, and its closing CTA | Skill Economy page |
-| Q11 | `NSH Logo.jpeg` is a 3D mockup on black and reads "NovaSKillHub" (capital K). Supply a flat SVG for white and confirm the spelling | Header, favicon, D-014 |
+| Q11 | Logo traced from `NSH Logo.jpeg` is live (D-022). Supply the vector master, and confirm the spelling: the image reads "NovaSKillHub" (capital K) | Header, favicon |
 | Q12 | Confirm subjects in the seven published photos are adults who agreed to publication | P-13 |
 | Q13 | Legal review of the privacy notice wording | P-20 |
 
@@ -44,11 +44,13 @@
 - Don't invent stats or testimonials — the client explicitly wants authenticity.
 
 ## Last session summary
-Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 42 browser tests pass, including axe at 360, 768 and 1280 px.
+Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 43 browser tests pass, including axe at 360, 768 and 1280 px.
 
 3D pass (D-019, awaiting sign-off): live WebGL scenes on Home and the four pillar pages, curved photo wall, coverflow carousel, tilting cards, raised buttons. Re-capture stills from /_dev/scenes (dev only) after changing a scene.
 
 Depth and motion pass (D-020, awaiting sign-off): layered shadows, scroll-driven entrances, hover and press states; CSS only.
+
+One page structure (D-021, awaiting sign-off): section map, one card grid, one list panel, one colour per page.
 
 Not verified: entrances in Safari and Firefox (only Chrome tested), frame rate on real low-end phones, database inserts, RLS, rate limiting, emails (need Supabase and Resend), and Lighthouse scores.
 

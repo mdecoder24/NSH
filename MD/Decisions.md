@@ -80,6 +80,11 @@ Date: 2026-12-01 · Status: Proposed (better organisation requested by Kushwant;
 Context: pages ran to 11,500px with no way to see where you are, four card styles and colours that changed without meaning.
 Decision: About and the four pillar pages share one structure: hero, intro strip, then a section map (a route with one stop per section, labels from the blueprint) beside the content. One card grid, one checklist panel, one photo frame, one colour per page. Rules between sections removed. tokens.css: smaller h1/h2 maximum, larger card radius. No copy changed, order unchanged.
 Chosen by: human (request), Claude Opus 5.5 (details)
+D-022 · Client logo in use
+Date: 2026-12-01 · Status: Accepted for use (requested by Kushwant); spelling and vector master open
+Decision: the symbol from `NSH Logo.jpeg` is hand-traced to public/images/brand/mark.svg for white backgrounds and used in the header, footer, phone menu and favicon. The name is set as "NovaSkillHub" per CONSTRAINTS section 4, not "NovaSKillHub" as in the image. The image's tagline and service row (including "SaaS") are not used: they are not in the blueprint. D-014 colours unchanged.
+Rejected: placing the JPEG (black background).
+Chosen by: human (use the logo), Claude Opus 5.5 (tracing)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy

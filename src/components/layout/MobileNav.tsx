@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { NavLink } from "@/components/layout/NavLink";
+import { Wordmark } from "@/components/layout/Wordmark";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { nav } from "@/config/site";
 
@@ -41,7 +42,8 @@ export function MobileNav() {
         aria-label="Menu"
         className="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-4"
       >
-        <div className="flex justify-end">
+        <div className="flex items-center justify-between">
+          <Wordmark />
           <button
             type="button"
             className={iconButton}
