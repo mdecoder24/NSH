@@ -11,16 +11,18 @@ export type StackedSectionProps = {
   content: SectionContent;
   line: RouteLine;
   children?: ReactNode;
+  paper?: "plain" | "grid";
 };
 
-/** Heading above full-width content. */
+/** Heading above full-width content, on squared paper. */
 export function StackedSection({
   content,
   line,
   children,
+  paper = "grid",
 }: StackedSectionProps) {
   return (
-    <Section id={content.id} ruled>
+    <Section id={content.id} paper={paper}>
       <SectionHeading
         label={content.label}
         title={content.title}

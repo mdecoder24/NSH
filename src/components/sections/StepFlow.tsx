@@ -1,52 +1,42 @@
 import type { CardContent } from "@/content/types";
-import type { CSSProperties } from "react";
-import { linePanel } from "@/config/lines";
+import { PencilRoute } from "@/components/hand/PencilRoute";
 import type { RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { lineVars } from "@/lib/lineVars";
 
 export type StepFlowProps = { steps: CardContent[]; line: RouteLine };
 
-const columns: Record<number, string> = {
-  4: "lg:grid-cols-4",
-  5: "lg:grid-cols-5",
-  6: "lg:grid-cols-6",
-};
-
-/** Steps as rising bars: each one stands higher than the last. */
+/** Steps down a winding pencil line. */
 export function StepFlow({ steps, line }: StepFlowProps) {
   return (
-    <ol className={cn("grid gap-x-3 gap-y-8", columns[steps.length])}>
-      {steps.map((step, i) => (
-        <li
-          key={step.title}
-          className="grid grid-cols-[4.5rem_1fr] gap-x-5 lg:block"
-        >
-          <div className="flex items-end lg:h-72">
+    <PencilRoute line={line} className="mx-auto max-w-5xl">
+      <ol className="space-y-12 md:space-y-10" style={lineVars(line)}>
+        {steps.map((step, i) => (
+          <li
+            key={step.title}
+            className={cn(
+              "flex items-center gap-5 md:w-[46%] md:gap-7",
+              i % 2 ? "md:ml-[54%]" : "md:flex-row-reverse md:text-right",
+            )}
+          >
             <span
               aria-hidden
-              style={
-                {
-                  "--h": `${6 + (i * 12) / (steps.length - 1)}rem`,
-                } as CSSProperties
-              }
-              className={cn(
-                "bar flex h-24 w-full items-end p-3 font-display text-h2 font-extrabold lg:h-(--h) lg:p-5 lg:text-h1",
-                linePanel[line],
-              )}
+              data-anchor
+              className="step-number relative flex size-14 shrink-0 items-center justify-center pt-1 font-hand text-h2 md:size-18"
             >
               {i + 1}
             </span>
-          </div>
-          <div className="lg:mt-5 lg:pr-3">
-            <h3 className="text-h4">{step.title}</h3>
-            {step.text.map((t) => (
-              <p key={t} className="mt-2 lg:text-small">
-                {t}
-              </p>
-            ))}
-          </div>
-        </li>
-      ))}
-    </ol>
+            <div>
+              <h3 className="text-h3">{step.title}</h3>
+              {step.text.map((t) => (
+                <p key={t} className="mt-1">
+                  {t}
+                </p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </PencilRoute>
   );
 }

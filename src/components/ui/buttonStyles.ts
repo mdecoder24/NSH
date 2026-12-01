@@ -18,7 +18,7 @@ export function buttonStyles(
   className?: string,
 ) {
   return cn(
-    "rounded-control font-display text-body inline-flex min-h-13 items-center justify-center gap-2 px-7 py-3 text-center font-bold transition disabled:cursor-not-allowed disabled:opacity-60",
+    "sketch font-display text-body inline-flex min-h-13 items-center justify-center gap-2 px-7 py-3 text-center font-bold transition disabled:cursor-not-allowed disabled:opacity-60",
     "focus-visible:ring-accent focus-visible:ring-offset-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
     variants[variant],
     className,

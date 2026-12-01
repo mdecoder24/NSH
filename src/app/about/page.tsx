@@ -9,13 +9,13 @@ import {
   MessagesSquare,
 } from "lucide-react";
 import { about } from "@/content/about";
-import { Photo } from "@/components/gallery/Photo";
+import { Print } from "@/components/hand/Print";
 import { Section } from "@/components/layout/Section";
 import { RailPage } from "@/components/layout/RailPage";
 import { InfoGrid } from "@/components/sections/InfoGrid";
 import { CTABand } from "@/components/sections/CTABand";
-import { RisingPillars } from "@/components/sections/RisingPillars";
-import { RowList } from "@/components/sections/RowList";
+import { PillarPrints } from "@/components/sections/PillarPrints";
+import { Register } from "@/components/sections/Register";
 import { Hero } from "@/components/sections/Hero";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { StackedSection } from "@/components/sections/StackedSection";
@@ -48,7 +48,7 @@ export default function AboutPage() {
         content={about.intro}
         line="school"
         media={
-          <Photo
+          <Print
             item={photos.classroom}
             priority
             ratio="aspect-[4/3]"
@@ -56,8 +56,8 @@ export default function AboutPage() {
           />
         }
       />
-      <Section ruled>
-        <RisingPillars />
+      <Section>
+        <PillarPrints />
       </Section>
       <RailPage
         line="school"
@@ -76,10 +76,10 @@ export default function AboutPage() {
           content={about.mission}
           line="school"
           media={
-            <Photo
+            <Print
               item={photos.interaction}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />
@@ -91,30 +91,33 @@ export default function AboutPage() {
           />
         </StackedSection>
         <SplitSection
+          flip
           content={about.philosophy}
           line="school"
           media={
-            <Photo
+            <Print
+              tilt={1.6}
+              tape="corners"
               item={photos.lecture}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />
-        <StackedSection content={about.approach} line="school">
+        <StackedSection content={about.approach} paper="plain" line="school">
           <StepFlow steps={about.approach.cards} line="school" />
         </StackedSection>
         <StackedSection content={about.serve} line="school">
-          <RowList cards={about.serve.cards} />
+          <Register cards={about.serve.cards} />
         </StackedSection>
         <SplitSection
           content={about.longTerm}
           line="school"
           media={
-            <Photo
+            <Print
               item={photos.auditorium}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />

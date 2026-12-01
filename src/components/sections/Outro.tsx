@@ -1,14 +1,19 @@
+import { Highlight } from "@/components/hand/Highlight";
+
 export type OutroProps = { lines: string[] };
 
-/** Closing thought of a section. */
+/** Closing thought of a section, gone over with a highlighter. */
 export function Outro({ lines }: OutroProps) {
   if (!lines.length) return null;
   return (
-    <div className="rise mt-8 max-w-4xl space-y-2">
+    <div className="mt-10 max-w-4xl space-y-3">
       {lines.map((p) => (
-        <p key={p} className="font-display text-h3 font-bold text-ink">
+        <Highlight
+          key={p}
+          className="font-display text-h3 leading-relaxed font-bold text-ink"
+        >
           {p}
-        </p>
+        </Highlight>
       ))}
     </div>
   );

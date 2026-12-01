@@ -107,6 +107,12 @@ Context: Kushwant rejected the flat card design outright. It looked like a templ
 Decision: one motif from the client logo, the slanted rising bar, used for pillar columns, photo crops, steps and the closing band. Palette taken from the logo (blue, gold, navy; green kept). Solid colour panels, one per pillar, with fixed fills in both themes. Larger type and photos, bento cards, typographic rows. The side section map becomes a sticky bar. Copy, order, forms and routes unchanged. Home shows the pillars in the hero, so EcosystemGraphic is replaced by RisingPillars.
 Rejected: 3D (D-024), stock photos, new fonts or packages.
 Chosen by: human (request), Claude Opus 5.5 (design)
+D-028 · Drawn by hand: the exercise book
+Date: 2026-12-01 · Status: Proposed (full freedom given by Kushwant; asked for a human touch and scroll effects based on edtech). Supersedes the D-026 layout; keeps its palette. D-027 (chapters) lives on feat/p-12-gallery-clarity and is not used here.
+Context: five designs were rejected as looking AI-made. All were arrangements of clean cards.
+Decision: the site looks like a student's exercise book: white squared and ruled paper, pen marks, highlighter, taped photo prints, index cards, a class register and a school blackboard. Scroll effects come from learning: a pencil draws the route, chalk writes Bharat 2047, a highlighter sweeps, a pen ticks the register, prints swing on a classroom string, a paper plane leaves. All flat 2D (D-024), driven by scroll position in two small client components (Scrub, PencilRoute); nothing loops; reduced motion and no-JS show the finished drawing. One handwriting font, Kalam (Indian Type Foundry, via next/font, no package), for labels and a few key lines only; headings stay Plus Jakarta Sans and body Inter. tokens.css: smaller display sizes, paper, highlighter, board, wood and print colours.
+Rejected: gsap and lottie (banned), 3D, stock or generated illustration, pinning text-heavy sections.
+Chosen by: human (request), Claude Opus 5.5 (design)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy

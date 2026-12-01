@@ -1,6 +1,9 @@
-import { lineBg } from "@/config/lines";
+import { Mark } from "@/components/hand/Mark";
+import { Scrub } from "@/components/hand/Scrub";
+import { lineText } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { lastWords } from "@/lib/lastWords";
 
 export type SectionHeadingProps = {
   label?: string;
@@ -12,6 +15,7 @@ export type SectionHeadingProps = {
   className?: string;
 };
 
+/** Handwritten label, title, and a pen stroke under its last words. */
 export function SectionHeading({
   label,
   title,
@@ -20,27 +24,34 @@ export function SectionHeading({
   wide,
   className,
 }: SectionHeadingProps) {
+  const [head, tail] = lastWords(title, 2);
   return (
-    <div
+    <Scrub
       className={cn(
-        "rise",
         wide &&
           intro.length > 0 &&
-          "grid gap-x-16 gap-y-5 lg:grid-cols-[1.35fr_1fr] lg:items-end",
+          "grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end",
         className,
       )}
     >
       <div className={wide ? "max-w-4xl" : undefined}>
         {label && label !== title ? (
-          <p className="mb-4 flex items-center gap-3 font-semibold text-muted">
-            <span aria-hidden className={cn("tick", lineBg[line])} />
+          <p
+            className={cn(
+              "mb-3 font-hand text-h3",
+              line === "mentorship" ? "text-ink" : lineText[line],
+            )}
+          >
             {label}
           </p>
         ) : null}
-        <h2 className="text-h2">{title}</h2>
+        <h2 className="text-h2">
+          {head}
+          <Mark kind={title.length % 2 ? "underline" : "wave"}>{tail}</Mark>
+        </h2>
       </div>
       {intro.length ? (
-        <div className={cn("space-y-3", !wide && "mt-5")}>
+        <div className={cn("space-y-3", !wide && "mt-7")}>
           {intro.map((p) => (
             <p key={p} className="text-lead">
               {p}
@@ -48,6 +59,6 @@ export function SectionHeading({
           ))}
         </div>
       ) : null}
-    </div>
+    </Scrub>
   );
 }

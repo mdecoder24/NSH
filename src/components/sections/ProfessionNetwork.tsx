@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import { Scrub } from "@/components/hand/Scrub";
 import { memberIcons } from "@/components/sections/memberIcons";
 
 const size = 560;
@@ -22,11 +24,11 @@ const nodes = memberIcons.map((Icon, i) => {
 /** Decorative drawing of twelve professions meeting in one circle; the member cards carry the text. */
 export function ProfessionNetwork() {
   return (
-    <div>
+    <Scrub>
       <svg
         viewBox={`0 0 ${size} ${size}`}
         aria-hidden
-        className="mx-auto w-full max-w-xl"
+        className="mx-auto w-full max-w-xl [filter:url(#ink)]"
       >
         <circle
           cx={centre}
@@ -40,8 +42,10 @@ export function ProfessionNetwork() {
         {nodes.map(({ key, tone, outer, inner }) => (
           <path
             key={key}
+            pathLength={1}
             d={`M${inner.x} ${inner.y} L${outer.x} ${outer.y}`}
-            className={tone}
+            className={`stroke-in ${tone}`}
+            style={{ "--i": key, "--n": 12 } as CSSProperties}
             stroke="currentColor"
             strokeWidth={4}
           />
@@ -80,7 +84,7 @@ export function ProfessionNetwork() {
           x={centre}
           y={centre - 4}
           textAnchor="middle"
-          className="fill-current font-display font-extrabold text-ink"
+          className="fill-current font-hand text-ink"
           fontSize={26}
         >
           SkillUp
@@ -89,12 +93,12 @@ export function ProfessionNetwork() {
           x={centre}
           y={centre + 26}
           textAnchor="middle"
-          className="fill-current font-display font-extrabold text-ink"
+          className="fill-current font-hand text-ink"
           fontSize={26}
         >
           Circle
         </text>
       </svg>
-    </div>
+    </Scrub>
   );
 }

@@ -1,8 +1,9 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Kalam, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { InkFilters } from "@/components/hand/InkFilters";
 import { Header } from "@/components/layout/Header";
 import { themeScript } from "@/config/theme";
 import { site } from "@/config/site";
@@ -20,6 +21,13 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const kalam = Kalam({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-kalam",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: site.name,
@@ -32,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en-IN"
-      className={`${inter.variable} ${jakarta.variable}`}
+      className={`${inter.variable} ${jakarta.variable} ${kalam.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -45,6 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <InkFilters />
         <Header />
         <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
           {children}

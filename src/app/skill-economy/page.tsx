@@ -1,5 +1,5 @@
 import { photos } from "@/config/gallery";
-import { Photo } from "@/components/gallery/Photo";
+import { Print } from "@/components/hand/Print";
 import {
   Code2,
   Landmark,
@@ -41,7 +41,7 @@ export default function SkillEconomyPage() {
         content={skillEconomy.hero}
         line="economy"
         media={
-          <Photo
+          <Print
             item={photos.interaction}
             sizes="(min-width: 1024px) 45vw, 100vw"
             priority
@@ -65,10 +65,10 @@ export default function SkillEconomyPage() {
           content={skillEconomy.how}
           line="economy"
           media={
-            <Photo
+            <Print
               item={photos.programming}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />
@@ -88,7 +88,11 @@ export default function SkillEconomyPage() {
             line="economy"
           />
         </StackedSection>
-        <StackedSection content={skillEconomy.earn} line="economy">
+        <StackedSection
+          content={skillEconomy.earn}
+          paper="plain"
+          line="economy"
+        >
           <InfoGrid
             cards={skillEconomy.earn.cards}
             icons={[
@@ -104,13 +108,16 @@ export default function SkillEconomyPage() {
           />
         </StackedSection>
         <SplitSection
+          flip
           content={skillEconomy.business}
           line="economy"
           media={
-            <Photo
+            <Print
+              tilt={1.6}
+              tape="corners"
               item={photos.boardroom}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />

@@ -28,7 +28,7 @@ export default function ContactPage() {
   return (
     <>
       <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
-        <h1 className="max-w-6xl text-hero">
+        <h1 className="max-w-6xl text-h1">
           {sentences(contact.hero.title).map((s) => (
             <span key={s} className="md:block">
               {s}{" "}

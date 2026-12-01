@@ -24,7 +24,7 @@ export default async function ActivitiesPage() {
   return (
     <>
       <Container className="pt-12 md:pt-20">
-        <h1 className="text-hero">Our Activities &amp; Impact</h1>
+        <h1 className="text-h1">Our Activities &amp; Impact</h1>
         <p className="mt-6 mb-12 max-w-3xl text-lead text-ink">
           {about.intro.intro[4]}
         </p>
@@ -34,7 +34,7 @@ export default async function ActivitiesPage() {
         <ImageGrid items={rest} />
       </Section>
       {items.length > 8 ? (
-        <Section ruled>
+        <Section>
           <ActivityCarousel items={items} label="Our Activities & Impact" />
         </Section>
       ) : null}

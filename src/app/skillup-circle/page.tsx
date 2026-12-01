@@ -1,5 +1,5 @@
 import { photos } from "@/config/gallery";
-import { Photo } from "@/components/gallery/Photo";
+import { Print } from "@/components/hand/Print";
 import {
   Award,
   Briefcase,
@@ -40,7 +40,7 @@ export default function SkillUpCirclePage() {
         content={skillupCircle.hero}
         line="circle"
         media={
-          <Photo
+          <Print
             item={photos.audience}
             sizes="(min-width: 1024px) 45vw, 100vw"
             priority
@@ -68,7 +68,7 @@ export default function SkillUpCirclePage() {
             line="circle"
           />
         </StackedSection>
-        <Section id={idea.id} ruled>
+        <Section id={idea.id}>
           <div className="rise grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="text-h2">{idea.title}</h2>
@@ -76,14 +76,18 @@ export default function SkillUpCirclePage() {
                 {idea.intro[0]}
               </p>
               <p className="mt-12">{idea.intro[1]}</p>
-              <blockquote className="mt-4 max-w-4xl font-display text-h3 font-bold text-ink">
+              <blockquote className="mt-4 max-w-4xl font-hand text-h2 text-ink">
                 {idea.intro[2]}
               </blockquote>
             </div>
             <ProfessionNetwork />
           </div>
         </Section>
-        <StackedSection content={skillupCircle.benefits} line="circle">
+        <StackedSection
+          content={skillupCircle.benefits}
+          paper="plain"
+          line="circle"
+        >
           <InfoGrid
             cards={skillupCircle.benefits.cards}
             icons={[
@@ -100,13 +104,21 @@ export default function SkillUpCirclePage() {
           />
         </StackedSection>
         <StackedSection content={skillupCircle.activities} line="circle" />
-        <StackedSection content={skillupCircle.steps} line="circle">
+        <StackedSection
+          content={skillupCircle.steps}
+          paper="plain"
+          line="circle"
+        >
           <StepFlow steps={skillupCircle.steps.cards} line="circle" />
         </StackedSection>
         <StackedSection content={skillupCircle.membership} line="circle">
           <TierList cards={skillupCircle.membership.cards} />
         </StackedSection>
-        <StackedSection content={skillupCircle.values} line="circle">
+        <StackedSection
+          content={skillupCircle.values}
+          paper="plain"
+          line="circle"
+        >
           <InfoGrid
             cards={skillupCircle.values.cards}
             icons={[]}
@@ -117,10 +129,10 @@ export default function SkillUpCirclePage() {
           content={skillupCircle.vision}
           line="circle"
           media={
-            <Photo
+            <Print
               item={photos.auditorium}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />

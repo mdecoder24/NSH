@@ -11,7 +11,7 @@ import {
   BookOpenCheck,
 } from "lucide-react";
 import { school } from "@/content/school";
-import { Photo } from "@/components/gallery/Photo";
+import { Print } from "@/components/hand/Print";
 import { RailPage } from "@/components/layout/RailPage";
 import { InfoGrid } from "@/components/sections/InfoGrid";
 import { CTABand } from "@/components/sections/CTABand";
@@ -36,7 +36,7 @@ export default function SchoolPage() {
         content={school.hero}
         line="school"
         media={
-          <Photo
+          <Print
             item={photos.boardroom}
             sizes="(min-width: 1024px) 45vw, 100vw"
             priority
@@ -58,13 +58,14 @@ export default function SchoolPage() {
         ]}
       >
         <SplitSection
+          gaps
           content={school.gap}
           line="school"
           media={
-            <Photo
+            <Print
               item={photos.programming}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />
@@ -75,25 +76,32 @@ export default function SchoolPage() {
             line="school"
           />
         </StackedSection>
-        <StackedSection content={school.areas} line="school">
+        <StackedSection content={school.areas} paper="plain" line="school">
           <SkillAreaTabs areas={school.areas.cards} />
         </StackedSection>
         <SplitSection
+          flip
           content={school.teachers}
           line="school"
 
           media={
-            <Photo
+            <Print
+              tilt={1.6}
+              tape="corners"
               item={photos.classroom}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />
         <StackedSection content={school.steps} line="school">
           <StepFlow steps={school.steps.cards} line="school" />
         </StackedSection>
-        <StackedSection content={school.infrastructure} line="school">
+        <StackedSection
+          content={school.infrastructure}
+          paper="plain"
+          line="school"
+        >
           <InfoGrid
             cards={school.infrastructure.cards}
             icons={[Monitor, BrainCircuit, Bot, Cpu, ClipboardList]}
@@ -104,15 +112,15 @@ export default function SchoolPage() {
           content={school.exposure}
           line="school"
           media={
-            <Photo
+            <Print
               item={photos.interaction}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              ratio="aspect-[4/3]"
             />
           }
         />
         <StackedSection content={school.partners} line="school" />
-        <StackedSection content={school.outcomes} line="school" />
+        <StackedSection content={school.outcomes} paper="plain" line="school" />
       </RailPage>
       <CTABand content={school.cta} line="school" />
     </>

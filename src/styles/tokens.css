@@ -21,19 +21,33 @@
   --color-onfill: #f8fafc;
   --color-onfill-dark: #0b1730;
 
+  /* Exercise book: D-028. */
+  --color-rule: #d5e3f5;
+  --color-margin: #e58a8a;
+  --color-highlight: #ffe27a;
+  --color-board: #1f4b3f;
+  --color-board-deep: #173a31;
+  --color-chalk: #f4f3ea;
+  --color-chalk-yellow: #ffe08a;
+  --color-wood: #a9713f;
+  --color-wood-deep: #7d4f28;
+  --color-print: #fffefb;
+  --color-tape: rgb(255 214 102 / 0.72);
+
+  --font-hand: var(--font-kalam), ui-rounded, cursive;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --text-hero: clamp(2.5rem, 1rem + 4vw, 4.5rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.04em;
-  --text-display: clamp(3.25rem, 15.6vw, 14.1rem);
+  --text-hero: clamp(2.375rem, 1.5rem + 2vw, 3.125rem);
+  --text-hero--line-height: 1.22;
+  --text-hero--letter-spacing: -0.03em;
+  --text-display: clamp(3.5rem, min(13.5vw, 22vh), 12rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.05em;
-  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-h1: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
   --text-h1--line-height: 1.07;
   --text-h1--letter-spacing: -0.03em;
-  --text-h2: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
   --text-h2--line-height: 1.12;
   --text-h2--letter-spacing: -0.025em;
   --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
@@ -65,6 +79,11 @@
   color-scheme: dark;
   --color-fill-school: #164f9e;
   --color-fill-economy: #142a5e;
+  --color-rule: #1b2943;
+  --color-margin: #7a4650;
+  --color-highlight: #6b5716;
+  --color-print: #e8ebf0;
+  --color-tape: rgb(255 214 102 / 0.5);
   --color-canvas: #0b1220;
   --color-surface: #121b2e;
   --color-mist: #1a2540;

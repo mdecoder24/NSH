@@ -45,28 +45,255 @@
 }
 
 @layer components {
-  /* The slanted top of the logo's rising bar. */
-  .slant {
-    clip-path: polygon(0 var(--drop, 3.5rem), 100% 0, 100% 100%, 0 100%);
-    transition: clip-path 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Paper. Lines fade out before they reach the next section. */
+  .paper {
+    position: relative;
+    isolation: isolate;
   }
-  .slant-side {
-    clip-path: polygon(0 3rem, 100% 0, 100% 100%, 0 100%);
+  .paper-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: linear-gradient(
+      transparent,
+      black 8rem,
+      black calc(100% - 8rem),
+      transparent
+    );
   }
-  a.slant:is(:hover, :focus-visible) {
-    --drop: 0rem;
+  .paper-grid::before {
+    background:
+      linear-gradient(var(--color-rule) 1px, transparent 1px) 0 0 / 100% 2rem,
+      linear-gradient(90deg, var(--color-rule) 1px, transparent 1px) 50% 0 /
+        2rem 100%;
+    opacity: 0.75;
   }
-  @media (min-width: 64rem) {
-    .slant-side {
-      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  .print {
+    position: relative;
+    padding: 0.625rem 0.625rem 1.75rem;
+    background: var(--color-print);
+    box-shadow: var(--shadow-lift);
+    transition: rotate 350ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  @media (hover: hover) {
+    :is(a:hover, li:hover) > .print,
+    .print:hover {
+      rotate: 0deg !important;
     }
   }
-  .tick {
-    display: inline-block;
-    flex-shrink: 0;
-    width: 0.625rem;
-    height: 1.125rem;
-    clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
+  .tape {
+    position: absolute;
+    width: 6rem;
+    height: 1.625rem;
+    background: var(--color-tape);
+    clip-path: polygon(
+      0 0,
+      2% 20%,
+      0 40%,
+      2% 60%,
+      0 80%,
+      2% 100%,
+      98% 100%,
+      100% 80%,
+      98% 60%,
+      100% 40%,
+      98% 20%,
+      100% 0
+    );
+  }
+
+  /* Index card: one ruled line in red, the rest in blue. */
+  .index-card {
+    position: relative;
+    background:
+      linear-gradient(transparent calc(100% - 2px), var(--color-margin) 0) 0
+        0.5rem / 100% 5.25rem no-repeat,
+      linear-gradient(transparent calc(1.75rem - 1px), var(--color-rule) 0) 0
+        5.75rem / 100% 1.75rem,
+      var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+    rotate: calc(var(--tilt, 0) * 1deg);
+    transition:
+      rotate 300ms cubic-bezier(0.3, 1.5, 0.5, 1),
+      box-shadow 300ms;
+  }
+  @media (hover: hover) {
+    .index-card:hover {
+      rotate: 0deg;
+      box-shadow: var(--shadow-lift);
+    }
+  }
+
+  .hl {
+    background: linear-gradient(var(--color-highlight) 0 0) no-repeat 0 72% /
+      calc(var(--p, 1) * 100%) 62%;
+  }
+  .hl-hover {
+    background: linear-gradient(var(--color-highlight) 0 0) no-repeat 0 72% / 0
+      55%;
+    transition: background-size 350ms ease-out;
+  }
+  .group:is(:hover, :focus-visible) .hl-hover {
+    background-size: 100% 55%;
+  }
+
+  /* Strokes and marks that follow --p. --i is the turn, --n the number of turns. */
+  .stroke-in,
+  .wipe-in,
+  .word-in,
+  .write-in {
+    --q: clamp(0, calc(var(--p, 1) * var(--n, 1) - var(--i, 0)), 1);
+  }
+  .stroke-in {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: calc(1 - var(--q));
+    opacity: min(1, calc(var(--q) * 30));
+  }
+  .wipe-in {
+    clip-path: inset(-50% calc((1 - var(--q)) * 100%) -50% -5%);
+  }
+  .word-in {
+    opacity: var(--q);
+  }
+  .write-in {
+    clip-path: inset(-30% calc((1 - var(--q)) * 104% - 4%) -30% -4%);
+  }
+
+  .anchor {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 4px solid var(--color-edge);
+    border-radius: 52% 48% 55% 45% / 46% 54% 46% 54%;
+    background: var(--color-canvas);
+    transition:
+      background-color 250ms,
+      border-color 250ms,
+      scale 350ms cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+  .anchor[data-reached] {
+    border-color: currentColor;
+    background: currentColor;
+    scale: 1.2;
+  }
+  .step-number {
+    border: 3px solid var(--color-edge);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    transition:
+      color 250ms,
+      border-color 250ms,
+      scale 350ms cubic-bezier(0.3, 1.8, 0.5, 1);
+    border-radius: 52% 48% 55% 45% / 46% 54% 46% 54%;
+  }
+  .step-number[data-reached] {
+    background: var(--fill);
+    border-color: var(--fill);
+    color: var(--onfill);
+    scale: 1.06;
+  }
+
+  /* Blackboard. */
+  .board {
+    color: var(--color-chalk);
+    background:
+      radial-gradient(
+        60% 50% at 25% 30%,
+        rgb(255 255 255 / 0.07),
+        transparent 70%
+      ),
+      radial-gradient(
+        50% 60% at 80% 70%,
+        rgb(255 255 255 / 0.05),
+        transparent 70%
+      ),
+      var(--color-board);
+    border: 0.875rem solid var(--color-wood);
+    border-bottom-width: 1.5rem;
+    border-bottom-color: var(--color-wood-deep);
+    box-shadow: inset 0 0 4rem var(--color-board-deep);
+  }
+  .board h2 {
+    color: inherit;
+  }
+  .chalk {
+    filter: url("#chalk");
+  }
+  .chalk-stick {
+    position: absolute;
+    top: 45%;
+    left: 0;
+    width: 3.5rem;
+    height: 0.875rem;
+    border-radius: 0.25rem;
+    background: var(--color-chalk);
+    rotate: -40deg;
+    transform-origin: 0 50%;
+    translate: 0 calc(sin(var(--q) * 46rad) * 1.6rem);
+    left: calc(var(--q) * 100%);
+    opacity: min(1, calc(var(--q) * 40), calc((1 - var(--q)) * 40));
+    --q: clamp(0, calc(var(--p, 1) * var(--n, 1)), 1);
+  }
+
+  /* Pinned scenes: only where they fit and only with motion and scripting. */
+  .string-track {
+    display: flex;
+    gap: 2.5rem;
+    width: max-content;
+    padding: 0 1.5rem 1.5rem;
+  }
+  .string-view {
+    overflow-x: auto;
+  }
+  @media (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .pin {
+      --pinned: 1;
+    }
+    .pin-board {
+      height: 280vh;
+    }
+    .pin-string {
+      height: 300vh;
+    }
+    .pin > .pin-inner {
+      position: sticky;
+      top: 4.5rem;
+      height: calc(100vh - 4.5rem);
+    }
+    .pin .string-view {
+      overflow: visible;
+    }
+    .pin .string-track {
+      padding-inline: 8vw;
+      transform: translateX(calc(var(--p, 0) * (100vw - 100%)));
+    }
+    .pin .string-track > li {
+      transform-origin: 50% -1rem;
+      rotate: calc(sin(var(--p, 0) * 22rad + var(--i) * 1.3rad) * 2.6deg);
+    }
+  }
+
+  .pencil {
+    transform: rotate(38deg) scale(0.5);
+  }
+  @media (min-width: 48rem) {
+    .pencil {
+      transform: rotate(38deg);
+    }
+  }
+  .plane {
+    offset-path: path(
+      "M-60 190 C180 210 250 60 420 90 C560 116 520 230 420 196 C330 160 520 20 760 70 C920 104 1040 60 1290 -40"
+    );
+    offset-distance: calc(var(--p, 0.82) * 100%);
+    offset-rotate: auto;
+  }
+
+  .sketch {
+    border-radius: 1.1rem 0.5rem 1rem 0.45rem / 0.5rem 1rem 0.5rem 1.1rem;
   }
 
   .panel {
@@ -94,57 +321,6 @@
   }
   .btn-panel-line:hover {
     background: color-mix(in srgb, currentColor 12%, transparent);
-  }
-
-  /* A photograph seen through the letters. */
-  .photo-text {
-    color: transparent;
-    background:
-      linear-gradient(
-        100deg,
-        rgb(240 130 20 / 0.82),
-        rgb(21 83 168 / 0.72) 45%,
-        rgb(13 107 61 / 0.82)
-      ),
-      url("/images/activities/auditorium-audience.webp") 50% 62% / cover;
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-  @media (forced-colors: active) {
-    .photo-text {
-      color: CanvasText;
-      background: none;
-    }
-  }
-
-  .bento > li {
-    transition:
-      background-color 250ms,
-      color 250ms;
-  }
-  @media (hover: hover) {
-    .bento > li:hover {
-      background: var(--fill);
-      color: var(--onfill);
-    }
-    .bento > li:hover :is(h3, svg) {
-      color: inherit;
-    }
-  }
-
-  .split:nth-child(even of .split) .split-media {
-    order: 2;
-  }
-
-  .bar {
-    clip-path: polygon(0 1.75rem, 100% 0, 100% 100%, 0 100%);
-  }
-
-  @media (min-width: 64rem) and (min-height: 45rem) {
-    .stack > li {
-      position: sticky;
-      top: calc(6rem + var(--i) * 1rem);
-    }
   }
 
   .photo img {
@@ -213,9 +389,18 @@
     transform: translateY(16px);
   }
 }
-@keyframes grow {
+@keyframes wipe {
   from {
-    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    clip-path: inset(-50% 100% -50% -5%);
+  }
+  to {
+    clip-path: inset(-50% -5% -50% -5%);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0.001;
+    translate: var(--from, 0 4rem);
   }
 }
 
@@ -230,9 +415,13 @@
       animation-delay: calc(var(--i, 0) * 40ms);
     }
 
-    .column-in {
-      animation: grow 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-      animation-delay: calc(var(--i, 0) * 110ms);
+    .wipe-load {
+      animation: wipe 650ms ease-in-out backwards;
+      animation-delay: calc(500ms + var(--i, 0) * 420ms);
+    }
+    .land {
+      animation: land 800ms cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+      animation-delay: calc(200ms + var(--i, 0) * 160ms);
     }
 
     @supports (animation-timeline: view()) {
@@ -240,11 +429,6 @@
         animation: rise linear backwards;
         animation-timeline: view();
         animation-range: entry 0% entry min(100%, 10rem);
-      }
-      .bar {
-        animation: grow linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% entry calc(100% + 8rem);
       }
     }
   }

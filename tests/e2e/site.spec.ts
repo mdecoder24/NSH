@@ -245,35 +245,69 @@ test("Bharat 2047 names the whole community", async ({ page }) => {
   await expect(section.getByRole("listitem")).toHaveCount(8);
 });
 
-test("hero text and pillar columns never overlap", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [1024, 1152, 1280, 1440, 1920]) {
+test("the pencil draws the route as you scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/", { waitUntil: "load" });
+  const line = page.locator(".pencil-line").first();
+  const left = () =>
+    line.evaluate((e) =>
+      Number(getComputedStyle(e).strokeDashoffset.replace("px", "")),
+    );
+  await expect.poll(left).toBeGreaterThan(0.9);
+  await page
+    .getByRole("heading", {
+      name: "Connect. Collaborate. Learn. Grow Together.",
+    })
+    .scrollIntoViewIfNeeded();
+  await expect.poll(left).toBeLessThan(0.8);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect.poll(left).toBeLessThan(0.01);
+});
+
+test("chalk, ticks and highlighter finish when you reach the end", async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/", { waitUntil: "load" });
-    const hits = await page.evaluate(() => {
-      const rect = (e: Element) => {
-        const r = document.createRange();
-        r.selectNodeContents(e);
-        return r.getBoundingClientRect();
-      };
-      const text = [
-        ...document.querySelectorAll("h1 > span"),
-        ...document.querySelectorAll("h1 ~ p, h1 ~ div > a"),
-      ].map(rect);
-      const bars = [...document.querySelectorAll("main ul.grid-cols-4 a")]
-        .slice(0, 4)
-        .map((e) => e.getBoundingClientRect());
-      return text.flatMap((a) =>
-        bars.filter(
-          (b) =>
-            a.left < b.right &&
-            a.right > b.left &&
-            a.top < b.bottom &&
-            a.bottom > b.top,
-        ),
-      ).length;
-    });
-    expect(hits, String(width)).toBe(0);
+    await page.evaluate(() =>
+      scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+    );
+    await page.waitForTimeout(400);
+    const unfinished = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("main [style*='--p']")]
+        .filter(
+          (e) =>
+            e.style.getPropertyValue("--p") &&
+            Number(e.style.getPropertyValue("--p")) < 0.99,
+        )
+        .map((e) => e.textContent?.slice(0, 40)),
+    );
+    expect(unfinished, String(width)).toEqual([]);
+  }
+});
+
+test("without JavaScript or motion the drawings are complete", async ({
+  browser,
+}) => {
+  for (const options of [
+    { javaScriptEnabled: false },
+    { reducedMotion: "reduce" as const },
+  ]) {
+    const context = await browser.newContext(options);
+    const page = await context.newPage();
+    await page.goto("/");
+    for (const item of await page.locator("#bharat-2047 li").all()) {
+      const clip = await item.evaluate((e) => getComputedStyle(e).clipPath);
+      expect(clip).not.toMatch(/100%|104%/);
+    }
+    expect(
+      await page
+        .locator(".pin")
+        .first()
+        .evaluate((e) => e.getBoundingClientRect().height),
+    ).toBeLessThan(1600);
+    await context.close();
   }
 });
 

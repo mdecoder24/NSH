@@ -1,27 +1,13 @@
-import { ArrowRight } from "lucide-react";
-import { Fragment } from "react";
+import { Building2, GraduationCap, Handshake } from "lucide-react";
+import { RouteStrip } from "@/components/sections/RouteStrip";
 
 // Blueprint guideline: show the connection between students, mentors and industry professionals.
-const people = ["Students", "Mentors", "Industry professionals"];
+const stops = [
+  { name: "Students", icon: GraduationCap },
+  { name: "Mentors", icon: Handshake },
+  { name: "Industry professionals", icon: Building2 },
+];
 
 export function CareerPathway() {
-  return (
-    <figure aria-label="Students connect to mentors, and mentors connect to industry professionals">
-      <p className="flex flex-wrap items-center gap-x-6 gap-y-2 font-display text-h2 font-extrabold text-ink">
-        {people.map((name, i) => (
-          <Fragment key={name}>
-            {i > 0 ? (
-              <ArrowRight
-                size={56}
-                strokeWidth={2}
-                aria-hidden
-                className="size-8 text-accent md:size-11"
-              />
-            ) : null}
-            <span>{name}</span>
-          </Fragment>
-        ))}
-      </p>
-    </figure>
-  );
+  return <RouteStrip stops={stops} line="mentorship" />;
 }

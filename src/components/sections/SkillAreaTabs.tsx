@@ -102,9 +102,9 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
             aria-labelledby={`area-tab-${i}`}
             tabIndex={0}
             hidden={i !== active}
-            className="panel self-stretch rounded-card bg-fill-school p-8 lg:p-10"
+            className="self-stretch border-2 border-primary bg-surface p-8 shadow-card lg:p-10"
           >
-            <FeatureList items={area.items} line="school" onPanel />
+            <FeatureList items={area.items} line="school" />
           </div>
         ))}
       </div>

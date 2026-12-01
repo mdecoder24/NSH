@@ -44,9 +44,17 @@
 - Don't invent stats or testimonials — the client explicitly wants authenticity.
 
 ## Last session summary
+Gallery clarity and mobile header alignment pass added on `feat/p-12-gallery-clarity`:
+- Featured and grid photos now use less aggressive responsive aspect ratios and deliberate focal positions.
+- Gallery frames have consistent borders and elevation; mobile and lightbox rendering are more robust.
+- Mobile menu is now a clearly bordered, 44px button and the header has tighter responsive spacing.
+- Verified `typecheck`, `lint`, unit tests, production build, mobile menu/lightbox tests, sideways-scroll test, and activities dark-mode a11y. Targeted gallery tests pass at 360, 768, and 1280px.
+
 Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 57 browser tests pass, including axe at 360, 768 and 1280 px.
 
 Flat design (D-024, requested): all 3D from D-019, D-020 and D-023 removed; it remains in git at 57006e0. Photos in heroes and pillar cards, flat buttons, short fade on scroll.
+
+Exercise book (D-028, needs sign-off, uncommitted on main): hand-drawn system in src/components/hand (Scrub writes scroll progress to --p; PencilRoute draws through [data-anchor]; Mark, Highlight, Doodle, Print). Kalam font added through next/font. Removed RisingPillars, PillarGrid; `motion` is unused in src. The D-027 chapters and the P-12 gallery edits are on feat/p-12-gallery-clarity (5d3daa3); merging it will conflict in pages, sections and tokens. 59 browser tests.
 
 Redesign (D-026, needs sign-off): rising-bar motif and colours from the client logo, solid pillar panels, RisingPillars, RowList, sticky section bar. Removed EcosystemGraphic, Station, IconBadge, Reveal; ARCHITECTURE and CLAUDE section 5 still name some of these, and `motion` may now be unused. 57 browser tests.
 

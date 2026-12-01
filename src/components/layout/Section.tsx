@@ -6,14 +6,23 @@ export type SectionProps = {
   id?: string;
   children: ReactNode;
   className?: string;
-  ruled?: boolean;
+  paper?: "plain" | "grid";
 };
 
-export function Section({ id, children, className, ruled }: SectionProps) {
+export function Section({
+  id,
+  children,
+  className,
+  paper = "plain",
+}: SectionProps) {
   return (
     <section
       id={id}
-      className={cn("py-16 md:py-24", ruled && "pt-0 md:pt-0", className)}
+      className={cn(
+        "paper py-16 md:py-24",
+        paper === "grid" && "paper-grid",
+        className,
+      )}
     >
       <Container>{children}</Container>
     </section>

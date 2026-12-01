@@ -28,11 +28,13 @@
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | F-01 to P-21 | Built, awaiting review | B-001 to B-003 |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-019 3D pass | Built, awaiting review | B-004 |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-020 depth and motion | Built, awaiting review | — |
+| 2026-12-01 | Claude Opus 5.5 via Claude Code | D-028 exercise book | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-026 redesign | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-025 dark mode | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-024 flat design | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-023 Bharat 2047 | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-021 structure, D-022 logo | Built, awaiting review | — |
+| 2026-12-01 | Copilot SDK in VS Code | P-12, P-13 | Gallery clarity and mobile header alignment updated | — |
 | 2026-12-01 | Claude Opus 5.5 (claude.ai) | DOCS | 15 docs created from NSH Blueprint | — |
 
 ## Model scorecard (fill in as you learn)
