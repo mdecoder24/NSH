@@ -9,7 +9,7 @@
 
 | ID | Date | Type | Area | What happened | Impact | Owner | Status |
 |---|---|---|---|---|---|---|---|
-| — | — | — | — | No entries yet | — | — | — |
+| B-005 | 2026-12-01 | Bug | Root layout | Intermittent React #418 on roughly 1 to 3% of production loads, all page types sampled; present in 601d006. Instrumented React: `<main>` completes before its children are claimed. Trial of Suspense around children gave 0/480 against 13/480, but it outlined Home's content into a hidden block, so it was not adopted. Single root element did not help. Cause inside React/Next not confirmed | Page re-renders on the client; a random e2e page test can fail | Kushwant | Open |
 
 ## Fixed
 

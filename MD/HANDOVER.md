@@ -11,7 +11,7 @@
 - **Current phase:** Phase 1, code complete and awaiting human review
 - **Current task:** F-01 to P-21 in REVIEW (one-task rule and feature-branch rule waived by Kushwant for this run)
 - **Next task:** P-22 (Lighthouse not yet run), then P-23
-- **Branch:** `main` (site committed by Kushwant in cf3448c and 3f7c145; logo and section-map test uncommitted)
+- **Branch:** `main` (committed by Kushwant up to 601d006; Bharat 2047 section, D-023, uncommitted)
 - **Live URL:** none yet · **Preview URL:** none yet
 
 ## What exists right now
@@ -49,6 +49,8 @@ Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprin
 3D pass (D-019, awaiting sign-off): live WebGL scenes on Home and the four pillar pages, curved photo wall, coverflow carousel, tilting cards, raised buttons. Re-capture stills from /_dev/scenes (dev only) after changing a scene.
 
 Depth and motion pass (D-020, awaiting sign-off): layered shadows, scroll-driven entrances, hover and press states; CSS only.
+
+Bharat 2047 section on Home (D-023): live 3D scene, hero chip, blueprint copy only; wording needs client sign-off. 44 browser tests: last full run 43 passed, 1 failed on the intermittent site-wide hydration bug B-005 (present before D-023).
 
 One page structure (D-021, awaiting sign-off): section map, one card grid, one list panel, one colour per page.
 

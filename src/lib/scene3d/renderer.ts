@@ -197,7 +197,11 @@ export function startScene(
     if (!gl || !main || !depth) return;
     resize();
     // The model group turns, so light and shadow stay put.
-    const spin = place([0, 0, 0], 1, time * scene.spin + turn.x + dragged);
+    const angle = scene.sway
+      ? Math.sin(time * 0.45) * 0.13 +
+        Math.max(-0.6, Math.min(0.6, turn.x * 0.6 + dragged))
+      : time * scene.spin + turn.x + dragged;
+    const spin = place([0, 0, 0], 1, angle);
     const models: Mat4[] = items.map((item) =>
       multiply(spin, item.model(time)),
     );
@@ -256,7 +260,9 @@ export function startScene(
     last = now;
     time += step;
     const ease = 1 - Math.exp(-step * 5);
-    turn.x += (aim.x + window.scrollY * 0.0016 - turn.x) * ease;
+    const scroll = scene.sway ? 0 : window.scrollY * 0.0016;
+    turn.x += (aim.x + scroll - turn.x) * ease;
+    if (scene.sway && dragFrom === null) dragged *= Math.exp(-step * 2);
     turn.y += (aim.y - turn.y) * ease;
     draw();
     frame = requestAnimationFrame(loop);

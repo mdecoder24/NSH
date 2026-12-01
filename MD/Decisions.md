@@ -85,6 +85,11 @@ Date: 2026-12-01 · Status: Accepted for use (requested by Kushwant); spelling a
 Decision: the symbol from `NSH Logo.jpeg` is hand-traced to public/images/brand/mark.svg for white backgrounds and used in the header, footer, phone menu and favicon. The name is set as "NovaSkillHub" per CONSTRAINTS section 4, not "NovaSKillHub" as in the image. The image's tagline and service row (including "SaaS") are not used: they are not in the blueprint. D-014 colours unchanged.
 Rejected: placing the JPEG (black background).
 Chosen by: human (use the logo), Claude Opus 5.5 (tracing)
+D-023 · Bharat 2047 section on Home
+Date: 2026-12-01 · Status: Accepted (requested by Kushwant); wording needs client sign-off
+Context: Kushwant asked for a connecting-people visual on the landing page telling Bharat 2047. The blueprint does not mention it.
+Decision: heading "Bharat 2047" (his words) with a live 3D scene of linked people and a network forming 2047. All other text is verbatim blueprint copy (About vision, SkillUp Circle chain). No government emblem, logo, slogan or claim of affiliation, and no map of India. The scene sways instead of spinning so the number stays readable.
+Chosen by: human (topic), Claude Opus 5.5 (design)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy

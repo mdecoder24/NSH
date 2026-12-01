@@ -238,3 +238,22 @@ test("the section map jumps to a section and marks it", async ({ page }) => {
     ).toBeAttached();
   }
 });
+
+test("the Bharat 2047 chip leads to its section", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [360, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/", { waitUntil: "load" });
+    await page.getByRole("link", { name: "Bharat 2047" }).click();
+    const section = page.locator("#bharat-2047");
+    await expect(
+      section.getByRole("heading", { level: 2, name: "Bharat 2047" }),
+    ).toBeInViewport();
+    await expect(section.getByRole("listitem")).toHaveCount(8);
+    const still = section.locator("img").first();
+    await still.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => still.evaluate((i: HTMLImageElement) => i.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});

@@ -11,13 +11,22 @@ export type Scene3DProps = {
   name: SceneName;
   priority?: boolean;
   className?: string;
+  sizes?: string;
+  /** Position of the pause button. */
+  controlClassName?: string;
 };
 
 /**
  * Decorative live 3D. The still render is always in the page; the renderer is fetched only when the
  * scene is on screen, and never with reduced motion, data saver or no WebGL 2 (D-019).
  */
-export function Scene3D({ name, priority, className }: Scene3DProps) {
+export function Scene3D({
+  name,
+  priority,
+  className,
+  sizes = "(min-width: 1024px) 620px, 100vw",
+  controlClassName = "right-2 bottom-2",
+}: Scene3DProps) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const handle = useRef<SceneHandle | null>(null);
@@ -85,7 +94,7 @@ export function Scene3D({ name, priority, className }: Scene3DProps) {
         alt=""
         fill
         priority={priority}
-        sizes="(min-width: 1024px) 620px, 100vw"
+        sizes={sizes}
         className={cn(
           "object-contain transition-opacity duration-300",
           live && "opacity-0",
@@ -104,7 +113,10 @@ export function Scene3D({ name, priority, className }: Scene3DProps) {
           type="button"
           onClick={toggle}
           aria-label={paused ? "Play animation" : "Pause animation"}
-          className="btn-round absolute right-2 bottom-2 inline-flex size-11 items-center justify-center rounded-full border border-line bg-canvas text-ink transition hover:border-ink"
+          className={cn(
+            "btn-round absolute inline-flex size-11 items-center justify-center rounded-full border border-line bg-canvas text-ink transition hover:border-ink",
+            controlClassName,
+          )}
         >
           {paused ? (
             <Play size={20} strokeWidth={1.75} aria-hidden />

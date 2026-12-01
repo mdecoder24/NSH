@@ -14,7 +14,7 @@ import {
 } from "@/lib/scene3d/math";
 
 export type SceneName =
-  "ecosystem" | "school" | "mentorship" | "circle" | "economy";
+  "ecosystem" | "school" | "mentorship" | "circle" | "economy" | "bharat";
 export type SceneColor = "primary" | "accent" | "growth" | "ink" | "canvas";
 export type Item = {
   mesh: Mesh;
@@ -27,6 +27,8 @@ export type Scene = {
   distance: number;
   height: number;
   spin: number;
+  /** Sways around the front view instead of turning, so it stays readable. */
+  sway?: boolean;
 };
 
 const palette: SceneColor[] = ["primary", "accent", "growth", "ink"];
@@ -221,10 +223,177 @@ function economy(): Scene {
   return { items, target: [0, 1.55, 0], distance: 9.2, height: 2, spin: 0 };
 }
 
+type Digit = {
+  color: SceneColor;
+  nodes: [number, number][];
+  links: [number, number][];
+};
+
+const chain = (n: number): [number, number][] =>
+  Array.from({ length: n - 1 }, (_, i) => [i, i + 1]);
+
+const digits: Digit[] = [
+  {
+    color: "accent",
+    nodes: [
+      [0, 1.6],
+      [0.25, 2.1],
+      [0.75, 2.25],
+      [1.2, 1.95],
+      [1.2, 1.45],
+      [0.85, 0.95],
+      [0.42, 0.48],
+      [0, 0],
+      [0.65, 0],
+      [1.3, 0],
+    ],
+    links: chain(10),
+  },
+  {
+    color: "primary",
+    nodes: Array.from({ length: 10 }, (_, i): [number, number] => {
+      const a = (i / 10) * Math.PI * 2;
+      return [0.65 + Math.sin(a) * 0.65, 1.12 + Math.cos(a) * 1.12];
+    }),
+    links: [...chain(10), [9, 0]],
+  },
+  {
+    color: "primary",
+    nodes: [
+      [1, 0],
+      [1, 0.65],
+      [1, 1.45],
+      [1, 2.25],
+      [0.5, 1.45],
+      [0, 0.65],
+      [0.5, 0.65],
+      [1.4, 0.65],
+    ],
+    links: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [4, 5],
+      [5, 6],
+      [6, 1],
+      [1, 7],
+    ],
+  },
+  {
+    color: "growth",
+    nodes: [
+      [0, 2.25],
+      [0.65, 2.25],
+      [1.3, 2.25],
+      [1.02, 1.5],
+      [0.74, 0.75],
+      [0.46, 0],
+    ],
+    links: chain(6),
+  },
+];
+
+/** A community of linked people; the network above them reads 2047. */
+function bharat(): Scene {
+  const ball = sphere(20, 28);
+  const items: Item[] = [];
+  const ends: Vec3[] = [];
+  digits.forEach(({ color, nodes, links }, d) => {
+    const spots = nodes.map(([x, y]): Vec3 => [
+      -3.75 + d * 2.05 + x,
+      1.6 + y,
+      -0.6,
+    ]);
+    spots.forEach((p, i) => {
+      ends.push(p);
+      items.push({
+        mesh: ball,
+        color,
+        model: (t) => place(p, 0.2 + 0.025 * Math.sin(t * 1.6 + i + d * 2)),
+      });
+    });
+    for (const [a, b] of links) {
+      const from = spots[a]!;
+      const to = spots[b]!;
+      const line = (u: number): Vec3 => [
+        from[0] + (to[0] - from[0]) * u,
+        from[1] + (to[1] - from[1]) * u,
+        from[2],
+      ];
+      items.push({ mesh: tube(line, 0.1, 3, 16), color, model: at([0, 0, 0]) });
+    }
+  });
+
+  const body = roundedBox(0.52, 0.72, 0.4, 0.19);
+  const tones: SceneColor[] = ["accent", "ink", "primary", "growth"];
+  const people = Array.from({ length: 8 }, (_, i): Vec3 => {
+    const k = (i - 3.5) / 3.5;
+    return [k * 3.7, 0, 1.15 - k * k * 0.75];
+  });
+  people.forEach((p, i) => {
+    const color = tones[i % tones.length]!;
+    const hop = (t: number) => 0.05 * (1 - Math.cos(t * 1.5 + i * 0.8));
+    items.push({
+      mesh: body,
+      color,
+      model: (t) => place([p[0], 0.36 + hop(t), p[2]]),
+    });
+    items.push({
+      mesh: ball,
+      color,
+      model: (t) => place([p[0], 0.96 + hop(t), p[2]], 0.23),
+    });
+    const next = people[i + 1];
+    if (!next) return;
+    const arc = (u: number): Vec3 => [
+      p[0] + (next[0] - p[0]) * u,
+      0.5 + Math.sin(u * Math.PI) * 0.12,
+      p[2] + (next[2] - p[2]) * u,
+    ];
+    items.push({
+      mesh: tube(arc, 0.055, 14, 12),
+      color: "canvas",
+      model: at([0, 0, 0]),
+    });
+  });
+
+  // Knowledge rises from the people into the network.
+  const goals = [7, 9, 14, 15, 20, 27, 33, 33];
+  people.forEach((p, i) => {
+    const goal = ends[goals[i]!]!;
+    items.push({
+      mesh: ball,
+      color: "canvas",
+      model: (t) => {
+        const u = (t * 0.22 + i * 0.37) % 1;
+        const size = 0.11 * Math.min(1, Math.sin(u * Math.PI) * 3);
+        return place(
+          [
+            p[0] + (goal[0] - p[0]) * u,
+            1.2 + (goal[1] - 1.2) * u,
+            p[2] + (goal[2] - p[2]) * u,
+          ],
+          Math.max(size, 0.001),
+        );
+      },
+    });
+  });
+  return {
+    items,
+    target: [0, 1.9, 0],
+    distance: 8.6,
+    height: 1.5,
+    spin: 0,
+    sway: true,
+  };
+}
+
 export const scenes: Record<SceneName, () => Scene> = {
   ecosystem,
   school,
   mentorship,
   circle,
   economy,
+  bharat,
 };

@@ -17,5 +17,11 @@ export function SceneStill({ name }: SceneStillProps) {
     });
     return () => stop();
   }, [name]);
-  return <canvas ref={canvas} id={`still-${name}`} className="size-160" />;
+  return (
+    <canvas
+      ref={canvas}
+      id={`still-${name}`}
+      className={name === "bharat" ? "h-150 w-240" : "size-160"}
+    />
+  );
 }

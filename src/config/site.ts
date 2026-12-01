@@ -77,3 +77,6 @@ export function ctaHref(label: string) {
   if (!href) throw new Error(`No route for CTA "${label}"`);
   return href;
 }
+
+/** Landing-page section heading, requested by the owner (D-023). */
+export const bharatHeading = "Bharat 2047";

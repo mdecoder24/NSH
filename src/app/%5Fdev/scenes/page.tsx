@@ -10,6 +10,7 @@ const names: SceneName[] = [
   "mentorship",
   "circle",
   "economy",
+  "bharat",
 ];
 
 export default function DevScenesPage() {
