@@ -45,15 +45,14 @@
 @layer components {
   .reveal-hidden {
     opacity: 0;
-    transform: perspective(1200px) rotateX(10deg) translateY(28px);
-    transform-origin: 50% 0;
+    transform: translateY(16px);
   }
   .reveal-shown {
     opacity: 1;
     transform: none;
     transition:
       opacity 500ms ease-out,
-      transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform 500ms ease-out;
   }
 
   /* Route drawings wipe in once when their Reveal wrapper enters the viewport. */
@@ -65,227 +64,26 @@
     transition: clip-path 1100ms cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 
-  /* 3D surfaces (D-019). */
-  .btn-solid,
-  .btn-outline {
-    --edge: var(--color-primary-deep);
-    box-shadow:
-      0 5px 0 var(--edge),
-      0 12px 18px -8px rgb(15 23 42 / 0.35);
-    transition:
-      transform 140ms ease-out,
-      box-shadow 140ms ease-out,
-      border-color 140ms ease-out;
-  }
-  .btn-outline {
-    --edge: var(--color-line);
-  }
-  .btn-solid:hover,
-  .btn-outline:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 7px 0 var(--edge),
-      0 18px 24px -10px rgb(15 23 42 / 0.4);
-  }
-  .btn-solid:active,
-  .btn-outline:active {
-    transform: translateY(5px);
-    box-shadow: 0 0 0 var(--edge);
-  }
-
-  .tilt {
-    transform: perspective(900px) rotateX(var(--rx, 0deg))
-      rotateY(var(--ry, 0deg));
-    transform-style: preserve-3d;
-    transition: transform 260ms ease-out;
-  }
-  .tilt-pop {
-    transform: translateZ(32px);
-  }
-
-  /* Concave wall: five panels on a cylinder around the viewer. */
-  .wall {
-    --w: max(11.5rem, 19vw);
-    perspective: calc(var(--w) * 4);
-    padding-block: calc(var(--w) * 0.36);
-  }
-  .wall-ring {
-    position: relative;
-    height: calc(var(--w) * 1.2);
-    transform-style: preserve-3d;
-  }
-  .wall-panel {
-    position: absolute;
-    top: 0;
-    left: calc(50% - var(--w) / 2);
-    width: calc(var(--w) - 0.75rem);
-    height: 100%;
-    transform: translateZ(calc(var(--w) * 2.352))
-      rotateY(calc(var(--i) * -24deg)) translateZ(calc(var(--w) * -2.352));
-  }
-
-  .coverflow {
-    perspective: 1400px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .tilt,
-    .btn-solid:hover,
-    .btn-outline:hover {
-      transform: none;
-    }
-    .reveal-hidden,
-    .reveal-shown {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-    .reveal-hidden .route-draw,
-    .reveal-shown .route-draw {
-      clip-path: none;
-      transition: none;
-    }
-    *,
-    ::before,
-    ::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-    }
-  }
-}
-
-/* Depth and motion (D-020). */
-@layer components {
-  .route-draw {
-    filter: drop-shadow(0 10px 9px rgb(20 28 84 / 0.22));
-  }
-
-  .ball {
-    box-shadow: var(--shadow-ball);
-    transition: transform 320ms cubic-bezier(0.3, 1.8, 0.5, 1);
-  }
-  :is(li, a):hover > .ball,
-  :is(li, a):hover :is(.ball) {
-    transform: translateY(-4px) scale(1.08);
-  }
-
-  /* A soft light follows the pointer across tilting cards. */
-  .tilt {
-    position: relative;
-  }
-  .tilt::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-      22rem circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--glow, var(--color-primary)) 11%, transparent),
-      transparent 70%
-    );
-    transition: opacity 260ms ease-out;
-  }
-  .tilt:hover::after {
-    opacity: 1;
-  }
-  .glow-school {
-    --glow: var(--color-primary);
-  }
-  .glow-mentorship {
-    --glow: var(--color-accent);
-  }
-  .glow-circle {
-    --glow: var(--color-growth);
-  }
-  .glow-economy {
-    --glow: var(--color-ink);
-  }
   .lift-card {
+    border: 1px solid var(--color-line);
     box-shadow: var(--shadow-card);
     transition:
-      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 320ms ease-out;
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out;
   }
   .lift-card:hover {
     box-shadow: var(--shadow-lift);
   }
-  .lift-card:not(.tilt):hover {
-    transform: translateY(-6px);
+  a.lift-card:hover,
+  .lift-card:has(> a):hover {
+    transform: translateY(-4px);
   }
 
-  .row-lift {
-    border-radius: var(--radius-card);
-    transition:
-      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 260ms ease-out;
-  }
-  @media (hover: hover) {
-    .row-lift:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lift);
-    }
-  }
-
-  .btn-solid {
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-solid::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      rgb(255 255 255 / 0.28) 50%,
-      transparent 65%
-    );
-    transform: translateX(-110%);
-  }
-  .btn-solid:hover::after {
-    transform: translateX(110%);
-    transition: transform 700ms ease-out;
-  }
-  .btn-round {
-    box-shadow: var(--shadow-card);
-    transition:
-      transform 180ms ease-out,
-      box-shadow 180ms ease-out,
-      background-color 180ms,
-      color 180ms;
-  }
-  .btn-round:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lift);
-  }
-  .btn-round:active {
-    transform: scale(0.94);
-  }
-
-  .photo {
-    box-shadow: var(--shadow-photo);
-  }
   .photo img {
-    transition: scale 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: scale 500ms ease-out;
   }
-  :is(button, li, figure):hover > .photo img,
-  .photo:hover img {
-    scale: 1.05;
-  }
-  .wall-panel > .photo {
-    transition:
-      transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 300ms;
-  }
-  @media (hover: hover) {
-    .wall-panel:hover > .photo {
-      transform: translateY(-10px) scale(1.03);
-    }
-    .wall-ring:has(.wall-panel:hover) .wall-panel:not(:hover) > .photo {
-      opacity: 0.72;
-    }
+  :is(button, a):hover .photo img {
+    scale: 1.03;
   }
 
   /* Pointing at a pillar brings its route forward. */
@@ -332,25 +130,9 @@
   }
 
   .field {
-    box-shadow: inset 0 2px 4px rgb(20 28 84 / 0.07);
     transition:
       border-color 180ms,
       box-shadow 180ms;
-  }
-
-  .scroll-line {
-    position: absolute;
-    inset: auto 0 -3px;
-    height: 3px;
-    transform: scaleX(0);
-    transform-origin: left;
-    background: linear-gradient(
-      90deg,
-      var(--color-primary) 25%,
-      var(--color-accent) 25% 50%,
-      var(--color-growth) 50% 75%,
-      var(--color-ink) 75%
-    );
   }
 
   dialog {
@@ -375,25 +157,13 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: perspective(900px) translateY(56px) rotateX(-12deg);
-  }
-}
-@keyframes enter-line {
-  from {
-    opacity: 0.001;
-    transform: perspective(700px) translateY(0.5em) rotateX(-45deg);
+    transform: translateY(20px);
   }
 }
 @keyframes enter-up {
   from {
     opacity: 0.001;
-    transform: translateY(24px);
-  }
-}
-@keyframes enter-scale {
-  from {
-    opacity: 0.001;
-    transform: scale(0.86);
+    transform: translateY(16px);
   }
 }
 @keyframes draw-x {
@@ -401,62 +171,23 @@
     transform: scaleX(0);
   }
 }
-@keyframes grow-x {
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes roll {
-  from {
-    left: 0;
-  }
-}
-@keyframes drift {
-  from {
-    transform: scale(1.1) translateY(-4%);
-  }
-  to {
-    transform: scale(1.1) translateY(4%);
-  }
-}
-@keyframes header-shadow {
-  to {
-    box-shadow: 0 14px 30px -18px rgb(20 28 84 / 0.35);
-  }
-}
-@keyframes hop {
-  50% {
-    transform: translateY(-14px) rotate(-3deg);
-  }
-}
 
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
-    .enter-line {
-      transform-origin: 0 100%;
-      animation: enter-line 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-      animation-delay: calc(var(--i, 0) * 90ms);
-    }
     .enter-up {
-      animation: enter-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-      animation-delay: calc(180ms + var(--i, 0) * 90ms);
-    }
-    .enter-scale {
-      animation: enter-scale 1000ms cubic-bezier(0.2, 1.2, 0.3, 1) backwards;
-    }
-    .group:hover .hop {
-      animation: hop 700ms cubic-bezier(0.3, 0.7, 0.3, 1);
+      animation: enter-up 600ms ease-out backwards;
+      animation-delay: calc(var(--i, 0) * 60ms);
     }
     dialog[open] .menu-item {
-      animation: enter-up 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-      animation-delay: calc(var(--i, 0) * 45ms);
+      animation: enter-up 360ms ease-out backwards;
+      animation-delay: calc(var(--i, 0) * 40ms);
     }
 
     @supports (animation-timeline: view()) {
       .rise {
         animation: rise linear backwards;
         animation-timeline: view();
-        animation-range: entry 0% entry min(100%, 14rem);
+        animation-range: entry 0% entry min(100%, 10rem);
       }
       .draw-x {
         transform-origin: left;
@@ -464,33 +195,26 @@
         animation-timeline: view();
         animation-range: entry 0% entry calc(100% + 15rem);
       }
-      .roll {
-        animation: roll linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% entry calc(100% + 15rem);
-      }
-      .drift img {
-        animation: drift linear both;
-        animation-timeline: view();
-      }
-      .site-header {
-        animation: header-shadow linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 8rem;
-      }
-      .scroll-line {
-        animation: grow-x linear both;
-        animation-timeline: scroll(root);
-      }
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lift-card:not(.tilt):hover,
-    .row-lift:hover,
-    .btn-round:hover,
-    .wall-panel:hover > .photo,
-    :is(li, a):hover .ball {
+    .reveal-hidden,
+    .reveal-shown,
+    .lift-card:hover {
+      opacity: 1;
       transform: none;
+      transition: none;
+    }
+    .reveal-hidden .route-draw,
+    .reveal-shown .route-draw {
+      clip-path: none;
+      transition: none;
+    }
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
     }
   }
 }

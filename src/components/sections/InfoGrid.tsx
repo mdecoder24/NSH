@@ -1,7 +1,7 @@
 import type { CardContent } from "@/content/types";
 import type { LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import { IconBall } from "@/components/ui/IconBall";
+import { IconBadge } from "@/components/ui/IconBadge";
 import type { RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
 
@@ -28,16 +28,8 @@ export function InfoGrid({ cards, icons, line, columns = 2 }: InfoGridProps) {
         const Icon = icons[i];
         return (
           <li key={card.title} className="rise flex">
-            <Card
-              className={cn(
-                "flex w-full gap-5",
-                !wide && "flex-col",
-                `glow-${line}`,
-              )}
-            >
-              {Icon ? (
-                <IconBall icon={Icon} line={line} className="size-12" />
-              ) : null}
+            <Card className={cn("flex w-full gap-5", !wide && "flex-col")}>
+              {Icon ? <IconBadge icon={Icon} line={line} /> : null}
               <div className="min-w-0">
                 <h3
                   className={cn(

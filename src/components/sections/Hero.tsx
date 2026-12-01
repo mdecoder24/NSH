@@ -1,5 +1,5 @@
 import type { SectionContent } from "@/content/types";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { CtaButtons } from "@/components/sections/CtaButtons";
 import { Station } from "@/components/ui/Station";
@@ -20,7 +20,7 @@ export function Hero({ content, line, media, lead = 1 }: HeroProps) {
   const rest = content.intro.slice(lead);
   return (
     <Container className="pt-10 pb-16 md:pt-14 md:pb-20">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div>
           {content.label !== content.title ? (
             <p className="mb-5 flex items-center gap-2.5 font-medium text-muted">
@@ -29,12 +29,8 @@ export function Hero({ content, line, media, lead = 1 }: HeroProps) {
             </p>
           ) : null}
           <h1 className="text-h1">
-            {sentences(content.title).map((s, i) => (
-              <span
-                key={s}
-                className="enter-line inline-block md:block"
-                style={{ "--i": i } as CSSProperties}
-              >
+            {sentences(content.title).map((s) => (
+              <span key={s} className="inline-block md:block">
                 {s}{" "}
               </span>
             ))}
@@ -50,9 +46,7 @@ export function Hero({ content, line, media, lead = 1 }: HeroProps) {
             <CtaButtons labels={content.buttons} className="enter-up mt-8" />
           ) : null}
         </div>
-        <div className="enter-scale mx-auto w-full max-w-lg lg:max-w-none">
-          {media}
-        </div>
+        <div className="mx-auto w-full max-w-lg lg:max-w-none">{media}</div>
       </div>
       {rest.length ? (
         <div

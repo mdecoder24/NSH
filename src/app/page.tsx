@@ -1,5 +1,4 @@
 import { ArrowDown } from "lucide-react";
-import type { CSSProperties } from "react";
 import { about } from "@/content/about";
 import { contact } from "@/content/contact";
 import { mentorship } from "@/content/mentorship";
@@ -7,7 +6,6 @@ import { school } from "@/content/school";
 import { skillEconomy } from "@/content/skill-economy";
 import { skillupCircle } from "@/content/skillup-circle";
 import { ActivityCarousel } from "@/components/gallery/ActivityCarousel";
-import { PhotoWall } from "@/components/gallery/PhotoWall";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ArrowLink } from "@/components/sections/ArrowLink";
@@ -18,7 +16,7 @@ import { CTABand } from "@/components/sections/CTABand";
 import { EcosystemGraphic } from "@/components/sections/EcosystemGraphic";
 import { PillarGrid } from "@/components/sections/PillarGrid";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { Scene3D } from "@/components/three/Scene3D";
+import { Photo } from "@/components/gallery/Photo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { photos } from "@/config/gallery";
 import { bharatHeading, ctaHref } from "@/config/site";
@@ -52,11 +50,11 @@ export default async function HomePage() {
   const gallery = await getGallery();
   return (
     <>
-      <Container className="grid items-center gap-x-8 gap-y-6 pt-10 md:pt-14 lg:grid-cols-[1.3fr_1fr]">
+      <Container className="grid items-center gap-x-12 gap-y-10 pt-10 pb-6 md:pt-16 md:pb-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <a
             href="#bharat-2047"
-            className="lift-card mb-6 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-surface px-5 font-semibold text-ink"
+            className="mb-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line px-5 font-semibold text-ink transition hover:border-ink"
           >
             <span aria-hidden className="flex gap-1">
               <span className="size-2.5 rounded-full bg-accent" />
@@ -67,12 +65,8 @@ export default async function HomePage() {
             <ArrowDown size={18} strokeWidth={2} aria-hidden />
           </a>
           <h1 className="text-h1">
-            {sentences(about.intro.title).map((s, i) => (
-              <span
-                key={s}
-                className="enter-line block"
-                style={{ "--i": i } as CSSProperties}
-              >
+            {sentences(about.intro.title).map((s) => (
+              <span key={s} className="block">
                 {s}{" "}
               </span>
             ))}
@@ -92,17 +86,12 @@ export default async function HomePage() {
             </ButtonLink>
           </div>
         </div>
-        <Scene3D name="ecosystem" priority className="enter-scale" />
+        <Photo
+          item={photos.audience}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          priority
+        />
       </Container>
-      <PhotoWall
-        items={[
-          photos.boardroom,
-          photos.programming,
-          photos.audience,
-          photos.interaction,
-          photos.auditorium,
-        ]}
-      />
       <BharatSection />
 
       <Section ruled>

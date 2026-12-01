@@ -9,6 +9,7 @@
 
 | Date (IST) | Commit | Branch / PR | ROADMAP ID | Summary | Files touched | Written by (model) | Approved by | CHECKLIST |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | `———` (not yet committed) | `main` | D-024 | 3D removed, flat design | scene3d, three, illustrations, sections, ui, gallery, styles, e2e | Claude Opus 5.5 | pending | 44 E2E; Lighthouse not run |
 | 2026-12-01 | `———` (not yet committed) | `main` | D-023 | Bharat 2047 section and 3D scene on Home | page, BharatSection, scene3d, three, site.ts, e2e, illustrations | Claude Opus 5.5 | pending | E2E 43 of 44 (B-005); Lighthouse not run |
 | 2026-12-01 | `———` (not yet committed) | `main` | D-021, D-022 | Section map, unified cards and lists, client logo | layout, sections, pages, styles, images/brand | Claude Opus 5.5 | pending | 43 E2E, Lighthouse not run |
 | 2026-12-01 | `———` (not yet committed) | `main` | D-020 | Shadow tokens, motion system, icon balls | styles, ui, sections, gallery, layout, forms | Claude Opus 5.5 | pending | 42 E2E, Lighthouse not run |

@@ -77,7 +77,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
                 className={cn(
                   "flex w-full items-center gap-4 rounded-card px-4 py-3.5 text-left font-display text-h4 font-bold transition duration-300",
                   selected
-                    ? "translate-x-2 bg-surface text-primary shadow-lift"
+                    ? "bg-mist text-primary"
                     : "text-muted hover:translate-x-1 hover:text-ink",
                 )}
               >
@@ -109,7 +109,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
             aria-labelledby={`area-tab-${i}`}
             tabIndex={0}
             hidden={i !== active}
-            className="enter-up self-start rounded-card p-8 shadow-card"
+            className="self-start rounded-card border border-line p-8"
           >
             <FeatureList items={area.items} line="school" bare />
           </div>

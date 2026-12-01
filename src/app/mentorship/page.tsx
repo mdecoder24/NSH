@@ -20,7 +20,6 @@ import { StatementSection } from "@/components/sections/StatementSection";
 import { StepFlow } from "@/components/sections/StepFlow";
 import { Container } from "@/components/layout/Container";
 import { photos } from "@/config/gallery";
-import { Scene3D } from "@/components/three/Scene3D";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -36,7 +35,13 @@ export default function MentorshipPage() {
         content={mentorship.hero}
         line="mentorship"
         lead={2}
-        media={<Scene3D name="mentorship" priority />}
+        media={
+          <Photo
+            item={photos.auditorium}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            priority
+          />
+        }
       />
       <Container className="pb-16 md:pb-24">
         <CareerPathway />
@@ -60,9 +65,8 @@ export default function MentorshipPage() {
           line="mentorship"
           media={
             <Photo
-              className="drift"
               item={photos.boardroom}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -88,9 +92,8 @@ export default function MentorshipPage() {
 
           media={
             <Photo
-              className="drift"
               item={photos.interaction}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -100,9 +103,8 @@ export default function MentorshipPage() {
           line="mentorship"
           media={
             <Photo
-              className="drift"
               item={photos.audience}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -116,9 +118,8 @@ export default function MentorshipPage() {
           line="mentorship"
           media={
             <Photo
-              className="drift"
               item={photos.programming}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -128,9 +129,8 @@ export default function MentorshipPage() {
           line="mentorship"
           media={
             <Photo
-              className="drift"
               item={photos.lecture}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }

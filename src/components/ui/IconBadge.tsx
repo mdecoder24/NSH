@@ -1,23 +1,28 @@
 import type { LucideIcon } from "lucide-react";
-import { lineBg } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
 
-export type IconBallProps = {
+export type IconBadgeProps = {
   icon: LucideIcon;
   line: RouteLine;
   className?: string;
 };
 
-/** The glossy ball of the 3D scenes, carrying an icon. Decorative. */
-export function IconBall({ icon: Icon, line, className }: IconBallProps) {
+const tint: Record<RouteLine, string> = {
+  school: "bg-primary/10 text-primary",
+  mentorship: "bg-accent/20 text-ink",
+  circle: "bg-growth/10 text-growth",
+  economy: "bg-ink/10 text-ink",
+};
+
+/** A flat tinted circle carrying an icon. Decorative. */
+export function IconBadge({ icon: Icon, line, className }: IconBadgeProps) {
   return (
     <span
       aria-hidden
       className={cn(
-        "ball inline-flex size-14 shrink-0 items-center justify-center rounded-full",
-        lineBg[line],
-        line === "mentorship" ? "text-ink" : "text-canvas",
+        "inline-flex size-12 shrink-0 items-center justify-center rounded-full",
+        tint[line],
         className,
       )}
     >

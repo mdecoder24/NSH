@@ -64,7 +64,7 @@ Date: 2026-12-01 · Status: Accepted for Phase 1 development
 Decision: the gallery reads Supabase when its env vars exist; otherwise it shows the photos in public/images/activities. Blueprint images 2, 3, 4 and 11 are excluded under the minors rule until the client confirms consent.
 Chosen by: Claude Opus 5.5
 D-019 · Real 3D without a 3D library
-Date: 2026-12-01 · Status: Proposed (3D requested by Kushwant; approach needs sign-off)
+Date: 2026-12-01 · Status: Superseded by D-024 (3D requested by Kushwant; approach needs sign-off)
 Context: Kushwant asked for a 3D, better-looking site. DEPENDENCIES.md bans `three` as heavy and outside the design brief.
 Decision: a small hand-written WebGL 2 renderer in src/lib/scene3d, fetched only when a scene is on screen. Still renders show with reduced motion, data saver or no WebGL 2. Every scene has a pause control. Photo wall, coverflow and tilting cards use CSS 3D transforms. No new package; tokens.css and CSP unchanged.
 Rejected: `three` (banned), Spline embeds (third-party script), pre-rendered video (heavy).
@@ -90,6 +90,12 @@ Date: 2026-12-01 · Status: Accepted (requested by Kushwant); wording needs clie
 Context: Kushwant asked for a connecting-people visual on the landing page telling Bharat 2047. The blueprint does not mention it.
 Decision: heading "Bharat 2047" (his words) with a live 3D scene of linked people and a network forming 2047. All other text is verbatim blueprint copy (About vision, SkillUp Circle chain). No government emblem, logo, slogan or claim of affiliation, and no map of India. The scene sways instead of spinning so the number stays readable.
 Chosen by: human (topic), Claude Opus 5.5 (design)
+D-024 · Flat design; 3D removed
+Date: 2026-12-01 · Status: Accepted (requested by Kushwant). Supersedes D-019 and the 3D parts of D-020 and D-023.
+Context: Kushwant asked for a normal website with much less 3D.
+Decision: the WebGL renderer, its scenes and still renders, the curved photo wall, coverflow, tilting cards, glossy balls, raised buttons, parallax and scroll progress line are deleted. Heroes and pillar cards show real activity photos. One soft shadow scale, flat buttons, a short fade on scroll. D-021 structure and all copy unchanged.
+Rejected: keeping one 3D scene (the request was for a normal site).
+Chosen by: human (request), Claude Opus 5.5 (details)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy

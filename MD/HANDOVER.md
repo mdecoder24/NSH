@@ -11,7 +11,7 @@
 - **Current phase:** Phase 1, code complete and awaiting human review
 - **Current task:** F-01 to P-21 in REVIEW (one-task rule and feature-branch rule waived by Kushwant for this run)
 - **Next task:** P-22 (Lighthouse not yet run), then P-23
-- **Branch:** `main` (committed by Kushwant up to 601d006; Bharat 2047 section, D-023, uncommitted)
+- **Branch:** `main` (committed by Kushwant up to 57006e0; flat design, D-024, uncommitted)
 - **Live URL:** none yet · **Preview URL:** none yet
 
 ## What exists right now
@@ -44,13 +44,11 @@
 - Don't invent stats or testimonials — the client explicitly wants authenticity.
 
 ## Last session summary
-Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 43 browser tests pass, including axe at 360, 768 and 1280 px.
+Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 44 browser tests pass, including axe at 360, 768 and 1280 px.
 
-3D pass (D-019, awaiting sign-off): live WebGL scenes on Home and the four pillar pages, curved photo wall, coverflow carousel, tilting cards, raised buttons. Re-capture stills from /_dev/scenes (dev only) after changing a scene.
+Flat design (D-024, requested): all 3D from D-019, D-020 and D-023 removed; it remains in git at 57006e0. Photos in heroes and pillar cards, flat buttons, short fade on scroll.
 
-Depth and motion pass (D-020, awaiting sign-off): layered shadows, scroll-driven entrances, hover and press states; CSS only.
-
-Bharat 2047 section on Home (D-023): live 3D scene, hero chip, blueprint copy only; wording needs client sign-off. 44 browser tests: last full run 43 passed, 1 failed on the intermittent site-wide hydration bug B-005 (present before D-023).
+Bharat 2047 section on Home (D-023, now flat): photo, blueprint copy, community row; wording needs client sign-off. 44 of 44 browser tests passed, but B-005 is intermittent and still open.
 
 One page structure (D-021, awaiting sign-off): section map, one card grid, one list panel, one colour per page.
 

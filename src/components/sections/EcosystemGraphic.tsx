@@ -42,7 +42,7 @@ export function EcosystemGraphic({ summaries }: EcosystemGraphicProps) {
             />
           ))}
         </svg>
-        <p className="mx-auto mb-8 w-fit rounded-full border-[6px] border-ink bg-canvas px-7 py-4 font-display text-h3 font-extrabold text-ink shadow-lift lg:absolute lg:top-1/2 lg:left-1/2 lg:mb-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
+        <p className="mx-auto mb-8 w-fit rounded-full border-[6px] border-ink bg-canvas px-7 py-4 font-display text-h3 font-extrabold text-ink lg:absolute lg:top-1/2 lg:left-1/2 lg:mb-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
           NovaSkillHub
         </p>
         <ul className="grid gap-0 lg:absolute lg:inset-0 lg:grid-flow-col lg:grid-cols-[27%_27%] lg:grid-rows-[62.5%_37.5%] lg:justify-between">

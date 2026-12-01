@@ -21,7 +21,6 @@ import { SplitSection } from "@/components/sections/SplitSection";
 import { StackedSection } from "@/components/sections/StackedSection";
 import { StepFlow } from "@/components/sections/StepFlow";
 import { photos } from "@/config/gallery";
-import { Scene3D } from "@/components/three/Scene3D";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -36,7 +35,13 @@ export default function SchoolPage() {
       <Hero
         content={school.hero}
         line="school"
-        media={<Scene3D name="school" priority />}
+        media={
+          <Photo
+            item={photos.boardroom}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            priority
+          />
+        }
       />
       <RailPage
         line="school"
@@ -57,9 +62,8 @@ export default function SchoolPage() {
           line="school"
           media={
             <Photo
-              className="drift"
               item={photos.programming}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -80,9 +84,8 @@ export default function SchoolPage() {
 
           media={
             <Photo
-              className="drift"
               item={photos.classroom}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -102,9 +105,8 @@ export default function SchoolPage() {
           line="school"
           media={
             <Photo
-              className="drift"
               item={photos.interaction}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }

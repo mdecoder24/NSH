@@ -2,7 +2,7 @@ import type { CardContent } from "@/content/types";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { IconBall } from "@/components/ui/IconBall";
+import { IconBadge } from "@/components/ui/IconBadge";
 import { cn } from "@/lib/cn";
 import { membershipTypes } from "@/config/membership";
 
@@ -24,7 +24,7 @@ export function TierList({ cards, icons }: TierListProps) {
               href={`/join?type=${type}`}
               className="group lift-card flex h-full flex-col rounded-card bg-surface p-6"
             >
-              {Icon ? <IconBall icon={Icon} line="circle" /> : null}
+              {Icon ? <IconBadge icon={Icon} line="circle" /> : null}
               <h3 className="mt-4 text-h4">{card.title}</h3>
               {card.text.map((t) => (
                 <p key={t} className="mt-2 flex-1">

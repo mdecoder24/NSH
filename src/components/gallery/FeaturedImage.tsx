@@ -10,7 +10,6 @@ export function FeaturedImage({ item, priority }: FeaturedImageProps) {
       <Photo
         item={item}
         priority={priority}
-        className="drift"
         ratio="aspect-[4/3] md:aspect-[21/9]"
         sizes="(min-width: 1280px) 1232px, 100vw"
       />

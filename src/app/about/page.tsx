@@ -53,7 +53,6 @@ export default function AboutPage() {
         line="school"
         media={
           <Photo
-            className="drift"
             item={photos.classroom}
             priority
             ratio="aspect-[4/3]"
@@ -89,9 +88,8 @@ export default function AboutPage() {
           line="school"
           media={
             <Photo
-              className="drift"
               item={photos.interaction}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -108,9 +106,8 @@ export default function AboutPage() {
           line="school"
           media={
             <Photo
-              className="drift"
               item={photos.lecture}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -130,9 +127,8 @@ export default function AboutPage() {
           line="school"
           media={
             <Photo
-              className="drift"
               item={photos.auditorium}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }

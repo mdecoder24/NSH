@@ -36,7 +36,7 @@ export function FormShell({
       onSubmit={onSubmit}
       noValidate
       aria-label={label}
-      className="relative rounded-card bg-surface p-5 shadow-float sm:p-8 md:p-10"
+      className="relative rounded-card border border-line bg-surface p-5 shadow-card sm:p-8 md:p-10"
     >
       <noscript>
         <p className="mb-6 font-medium">

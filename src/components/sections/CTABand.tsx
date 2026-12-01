@@ -12,7 +12,7 @@ export type CTABandProps = {
   buttons?: string[];
 };
 
-/** End of the line: the route terminates at the page's call to action. */
+/** The page's closing call to action. */
 export function CTABand({
   content,
   line,
@@ -20,23 +20,13 @@ export function CTABand({
 }: CTABandProps) {
   return (
     <Section id={content.id}>
-      <Reveal className="rounded-card bg-surface p-6 shadow-float sm:p-10 lg:p-14">
-        <div aria-hidden className="relative mb-12 h-10">
-          <span
-            className={cn(
-              "draw-x absolute inset-x-0 top-4 h-2 rounded-full",
-              lineBg[line],
-            )}
-          />
-          <span
-            className={cn(
-              "roll absolute left-[calc(100%-2.5rem)] size-10 rounded-full shadow-ball",
-              lineBg[line],
-            )}
-          />
-        </div>
+      <Reveal className="rounded-card border border-line bg-surface shadow-card p-6 sm:p-10 lg:p-14">
+        <span
+          aria-hidden
+          className={cn("mb-8 block h-1.5 w-20 rounded-full", lineBg[line])}
+        />
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-start lg:gap-16">
-          <h2 className="text-h1">{content.title}</h2>
+          <h2 className="text-h2">{content.title}</h2>
           <div className="space-y-4">
             {content.intro.map((p) => (
               <p key={p}>{p}</p>

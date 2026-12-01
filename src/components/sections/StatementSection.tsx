@@ -15,7 +15,7 @@ export type StatementSectionProps = {
 export function StatementSection({ content, line }: StatementSectionProps) {
   return (
     <Section id={content.id} ruled>
-      <div className="relative grid gap-6 overflow-hidden rounded-card bg-surface p-6 shadow-lift md:p-10 lg:grid-cols-2 lg:gap-12">
+      <div className="relative grid gap-6 overflow-hidden rounded-card border border-line bg-surface p-6 md:p-10 lg:grid-cols-2 lg:gap-12">
         <span
           aria-hidden
           className={cn("draw-x absolute inset-x-0 top-0 h-1.5", lineBg[line])}

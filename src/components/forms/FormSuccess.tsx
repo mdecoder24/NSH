@@ -11,11 +11,11 @@ export function FormSuccess() {
       ref={ref}
       tabIndex={-1}
       role="status"
-      className="enter-up rounded-card p-8 shadow-float outline-none md:p-12"
+      className="enter-up rounded-card border border-line p-8 shadow-card outline-none md:p-12"
     >
       <span
         aria-hidden
-        className="ball enter-scale inline-flex size-14 items-center justify-center rounded-full bg-growth text-canvas"
+        className="inline-flex size-14 items-center justify-center rounded-full bg-growth text-canvas"
       >
         <Check size={28} strokeWidth={2.5} />
       </span>

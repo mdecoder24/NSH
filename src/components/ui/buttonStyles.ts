@@ -3,9 +3,9 @@ import { cn } from "@/lib/cn";
 export type ButtonVariant = "primary" | "secondary" | "quiet";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "btn-solid bg-primary text-canvas",
+  primary: "bg-primary text-canvas hover:bg-primary-deep",
   secondary:
-    "btn-outline border border-edge bg-canvas text-ink hover:border-ink",
+    "border border-edge bg-canvas text-ink hover:border-ink hover:bg-mist",
   quiet:
     "bg-transparent text-primary underline decoration-line decoration-2 underline-offset-8 hover:decoration-accent px-0",
 };

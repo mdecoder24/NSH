@@ -34,7 +34,7 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
   }
 
   const control =
-    "btn-round rounded-full bg-canvas text-ink hover:bg-primary hover:text-canvas inline-flex size-12 items-center justify-center";
+    "rounded-full border border-line bg-canvas transition text-ink hover:bg-primary hover:text-canvas inline-flex size-12 items-center justify-center";
 
   return (
     <dialog
@@ -75,7 +75,7 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
               fill
               sizes="100vw"
               draggable={false}
-              className="enter-scale object-contain"
+              className="object-contain"
             />
           ) : null}
         </div>

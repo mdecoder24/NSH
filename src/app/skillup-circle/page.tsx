@@ -26,7 +26,6 @@ import { StatementSection } from "@/components/sections/StatementSection";
 import { StepFlow } from "@/components/sections/StepFlow";
 import { TierList } from "@/components/sections/TierList";
 import { Reveal } from "@/components/ui/Reveal";
-import { Scene3D } from "@/components/three/Scene3D";
 import { memberIcons } from "@/components/sections/memberIcons";
 import { pageMetadata } from "@/lib/seo";
 
@@ -44,7 +43,13 @@ export default function SkillUpCirclePage() {
       <Hero
         content={skillupCircle.hero}
         line="circle"
-        media={<Scene3D name="circle" priority />}
+        media={
+          <Photo
+            item={photos.audience}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            priority
+          />
+        }
       />
       <RailPage
         line="circle"
@@ -121,9 +126,8 @@ export default function SkillUpCirclePage() {
           line="circle"
           media={
             <Photo
-              className="drift"
               item={photos.auditorium}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }

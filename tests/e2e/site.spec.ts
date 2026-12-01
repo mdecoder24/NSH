@@ -192,20 +192,18 @@ test("skill tabs use arrow keys; lightbox uses arrows and Escape", async ({
   await expect(viewer).toBeHidden();
 });
 
-test("live 3D starts, can be paused and is skipped with reduced motion", async ({
-  page,
-}) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Pause animation" }).click();
-  await expect(
-    page.getByRole("button", { name: "Play animation" }),
-  ).toBeVisible();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload({ waitUntil: "load" });
-  await page.waitForTimeout(1500);
-  await expect(
-    page.getByRole("button", { name: "Pause animation" }),
-  ).toHaveCount(0);
+test("the site is flat: no canvas, no 3D transforms", async ({ page }) => {
+  for (const path of paths) {
+    await page.goto(path, { waitUntil: "load" });
+    expect(await page.locator("canvas").count(), path).toBe(0);
+    const tilted = await page.evaluate(
+      () =>
+        [...document.querySelectorAll("main *")].filter((e) =>
+          getComputedStyle(e).transform.startsWith("matrix3d"),
+        ).length,
+    );
+    expect(tilted, path).toBe(0);
+  }
 });
 
 test("no sideways scroll on a phone with motion on", async ({ page }) => {

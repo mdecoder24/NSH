@@ -26,7 +26,6 @@ import { JourneyArrow } from "@/components/sections/JourneyArrow";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { StackedSection } from "@/components/sections/StackedSection";
 import { StatementSection } from "@/components/sections/StatementSection";
-import { Scene3D } from "@/components/three/Scene3D";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -41,7 +40,13 @@ export default function SkillEconomyPage() {
       <Hero
         content={skillEconomy.hero}
         line="economy"
-        media={<Scene3D name="economy" priority />}
+        media={
+          <Photo
+            item={photos.interaction}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            priority
+          />
+        }
       />
       <Container className="pb-16 md:pb-24">
         <JourneyArrow />
@@ -61,9 +66,8 @@ export default function SkillEconomyPage() {
           line="economy"
           media={
             <Photo
-              className="drift"
               item={photos.programming}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
@@ -104,9 +108,8 @@ export default function SkillEconomyPage() {
           line="economy"
           media={
             <Photo
-              className="drift"
               item={photos.boardroom}
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 960px, 100vw"
               ratio="aspect-[3/2] md:aspect-[2/1]"
             />
           }
