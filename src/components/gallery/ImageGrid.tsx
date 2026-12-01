@@ -20,6 +20,12 @@ export function ImageGrid({ items }: ImageGridProps) {
     category === "all" ? items : items.filter((i) => i.category === category);
 
   const orphan = (i: number) => i === shown.length - 1 && i % 5 === 0;
+  const photoRatio = (item: (typeof shown)[number]) => {
+    if (item.height > item.width) return "aspect-[3/4]";
+    if (item.width / item.height >= 1.9) return "aspect-[16/9]";
+    if (item.width / item.height >= 1.5) return "aspect-[3/2]";
+    return "aspect-[4/3]";
+  };
 
   return (
     <div>
@@ -70,7 +76,14 @@ export function ImageGrid({ items }: ImageGridProps) {
                 item={item}
                 sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
                 ratio={
-                  orphan(i) ? "aspect-[4/3] lg:aspect-[21/9]" : "aspect-[4/3]"
+                  orphan(i) ? "aspect-[4/3] lg:aspect-[16/9]" : photoRatio(item)
+                }
+                objectPosition={
+                  item.id === "auditorium-audience"
+                    ? "50% 58%"
+                    : item.id === "lecture-hall-talk"
+                      ? "50% 50%"
+                      : "center"
                 }
               />
               <Caption item={item} />

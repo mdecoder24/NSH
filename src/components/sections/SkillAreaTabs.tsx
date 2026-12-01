@@ -50,7 +50,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
 
   return (
     <>
-      <div className="hidden lg:grid lg:grid-cols-[1fr_1.2fr]">
+      <div className="hidden gap-4 lg:grid lg:grid-cols-[1fr_1.1fr]">
         <div
           role="tablist"
           aria-orientation="vertical"
@@ -75,7 +75,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "flex w-full items-center gap-4 rounded-card px-4 py-3.5 text-left font-display text-h4 font-bold transition duration-300",
+                  "flex w-full items-center gap-4 rounded-card px-3.5 py-3 text-left font-display text-h4 font-bold transition duration-300",
                   selected
                     ? "bg-fill-school text-onfill"
                     : "text-ink hover:bg-mist",
@@ -102,9 +102,9 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
             aria-labelledby={`area-tab-${i}`}
             tabIndex={0}
             hidden={i !== active}
-            className="panel self-stretch rounded-card bg-fill-school p-8 lg:p-10"
+            className="self-start"
           >
-            <FeatureList items={area.items} line="school" onPanel />
+            <FeatureList items={area.items} line="school" columns={1} />
           </div>
         ))}
       </div>
@@ -135,7 +135,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
                 />
               </summary>
               <div className="pb-6">
-                <FeatureList items={area.items} line="school" />
+                <FeatureList items={area.items} line="school" columns={1} />
               </div>
             </details>
           );

@@ -28,6 +28,7 @@
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | F-01 to P-21 | Built, awaiting review | B-001 to B-003 |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-019 3D pass | Built, awaiting review | B-004 |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-020 depth and motion | Built, awaiting review | — |
+| 2026-12-01 | Claude Opus 5.5 via Claude Code | D-027 chapters | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-026 redesign | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-025 dark mode | Built, awaiting review | — |
 | 2026-12-01 | Claude Opus 5.5 via Claude Code | D-024 flat design | Built, awaiting review | — |

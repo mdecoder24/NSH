@@ -23,7 +23,7 @@ export function MobileNav() {
   useEffect(() => setOpen(false), [pathname]);
 
   const iconButton =
-    "rounded-control text-ink hover:bg-mist inline-flex size-12 items-center justify-center";
+    "inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-ink shadow-card transition hover:border-primary";
 
   return (
     <div className="lg:hidden">
@@ -32,15 +32,17 @@ export function MobileNav() {
         className={iconButton}
         aria-label="Open menu"
         aria-expanded={open}
+        aria-controls="mobile-menu"
         onClick={() => setOpen(true)}
       >
         <Menu size={24} strokeWidth={1.75} aria-hidden />
       </button>
       <dialog
+        id="mobile-menu"
         ref={dialog}
         onClose={() => setOpen(false)}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-4"
+        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-canvas p-4"
       >
         <div className="flex items-center justify-between">
           <Wordmark />

@@ -1,7 +1,6 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Caption } from "@/components/gallery/Caption";
 import { Photo } from "@/components/gallery/Photo";
@@ -17,7 +16,7 @@ export function ActivityCarousel({ items, label }: ActivityCarouselProps) {
     "rounded-control border border-line bg-canvas transition text-ink hover:bg-primary hover:text-canvas inline-flex size-12 items-center justify-center";
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}>
-      <div ref={viewport} className="overflow-hidden pb-8">
+      <div ref={viewport} className="overflow-hidden pb-6">
         <div className="flex touch-pan-y">
           {items.map((item, i) => (
             <div
@@ -27,14 +26,20 @@ export function ActivityCarousel({ items, label }: ActivityCarouselProps) {
               aria-label={`${i + 1} of ${items.length}`}
               className="shrink-0 px-1.5"
             >
-              <div
-                style={{ "--ratio": item.width / item.height } as CSSProperties}
-                className="[&>.photo]:aspect-(--ratio) [&>.photo]:max-w-[88vw]"
-              >
+              <div>
                 <Photo
                   item={item}
                   sizes="(min-width: 1024px) 520px, (min-width: 640px) 60vw, 86vw"
-                  ratio="h-64 sm:h-80 lg:h-112"
+                  ratio={
+                    item.height > item.width
+                      ? "h-64 w-[60vw] max-w-64 sm:h-80"
+                      : item.width / item.height >= 1.9
+                        ? "h-64 w-[86vw] max-w-[520px] sm:h-80"
+                        : "h-64 w-[86vw] max-w-[520px] sm:h-80"
+                  }
+                  objectPosition={
+                    item.id === "auditorium-audience" ? "50% 58%" : "center"
+                  }
                 />
                 <Caption item={item} />
               </div>
@@ -42,7 +47,7 @@ export function ActivityCarousel({ items, label }: ActivityCarouselProps) {
           ))}
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl gap-2 px-4 md:px-6">
+      <div className="flex justify-center gap-2">
         <button
           type="button"
           aria-label="Previous photo"

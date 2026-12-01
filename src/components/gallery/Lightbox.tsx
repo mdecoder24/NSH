@@ -75,6 +75,7 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
               fill
               sizes="100vw"
               draggable={false}
+              decoding="async"
               className="object-contain"
             />
           ) : null}

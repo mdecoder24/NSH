@@ -1,12 +1,16 @@
-export type OutroProps = { lines: string[] };
+import { lineTint } from "@/config/lines";
+import type { RouteLine } from "@/config/site";
+import { cn } from "@/lib/cn";
 
-/** Closing thought of a section. */
-export function Outro({ lines }: OutroProps) {
+export type OutroProps = { lines: string[]; line: RouteLine };
+
+/** Closing thought of a section, in a tinted callout. */
+export function Outro({ lines, line }: OutroProps) {
   if (!lines.length) return null;
   return (
-    <div className="rise mt-8 max-w-4xl space-y-2">
+    <div className={cn("space-y-2 rounded-card p-5 md:p-6", lineTint[line])}>
       {lines.map((p) => (
-        <p key={p} className="font-display text-h3 font-bold text-ink">
+        <p key={p} className="font-display text-h4 font-semibold text-ink">
           {p}
         </p>
       ))}

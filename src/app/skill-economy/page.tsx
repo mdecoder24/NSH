@@ -17,15 +17,13 @@ import {
 } from "lucide-react";
 import { skillEconomy } from "@/content/skill-economy";
 import { contact } from "@/content/contact";
-import { Container } from "@/components/layout/Container";
-import { RailPage } from "@/components/layout/RailPage";
 import { InfoGrid } from "@/components/sections/InfoGrid";
+import { chapters } from "@/config/chapters";
+import { Chapters } from "@/components/layout/Chapters";
+import { SectionBox } from "@/components/sections/SectionBox";
 import { CTABand } from "@/components/sections/CTABand";
 import { Hero } from "@/components/sections/Hero";
 import { JourneyArrow } from "@/components/sections/JourneyArrow";
-import { SplitSection } from "@/components/sections/SplitSection";
-import { StackedSection } from "@/components/sections/StackedSection";
-import { StatementSection } from "@/components/sections/StatementSection";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -47,75 +45,73 @@ export default function SkillEconomyPage() {
             priority
           />
         }
-      />
-      <Container className="pb-16 md:pb-20">
-        <JourneyArrow />
-      </Container>
-      <RailPage
-        line="economy"
-        sections={[
-          skillEconomy.how,
-          skillEconomy.opportunities,
-          skillEconomy.earn,
-          skillEconomy.business,
-          skillEconomy.rural,
-        ]}
       >
-        <SplitSection
-          content={skillEconomy.how}
-          line="economy"
-          media={
-            <Photo
-              item={photos.programming}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
-            />
-          }
-        />
-        <StackedSection content={skillEconomy.opportunities} line="economy">
-          <InfoGrid
-            cards={skillEconomy.opportunities.cards}
-            icons={[
-              GraduationCap,
-              Code2,
-              Presentation,
-              Landmark,
-              Scale,
-              Palette,
-              Rocket,
-              PenTool,
-            ]}
+        <JourneyArrow />
+      </Hero>
+      <Chapters names={chapters.economy} line="economy">
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox
+            content={skillEconomy.how}
             line="economy"
+            media={
+              <Photo
+                item={photos.programming}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
           />
-        </StackedSection>
-        <StackedSection content={skillEconomy.earn} line="economy">
-          <InfoGrid
-            cards={skillEconomy.earn.cards}
-            icons={[
-              Laptop,
-              FolderKanban,
-              Presentation,
-              MessagesSquare,
-              Palette,
-              Handshake,
-              Building2,
-            ]}
-            line="economy"
-          />
-        </StackedSection>
-        <SplitSection
-          content={skillEconomy.business}
-          line="economy"
-          media={
-            <Photo
-              item={photos.boardroom}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox content={skillEconomy.opportunities} line="economy">
+            <InfoGrid
+              cards={skillEconomy.opportunities.cards}
+              icons={[
+                GraduationCap,
+                Code2,
+                Presentation,
+                Landmark,
+                Scale,
+                Palette,
+                Rocket,
+                PenTool,
+              ]}
+              line="economy"
             />
-          }
-        />
-        <StatementSection content={skillEconomy.rural} line="economy" />
-      </RailPage>
+          </SectionBox>
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox content={skillEconomy.earn} line="economy">
+            <InfoGrid
+              cards={skillEconomy.earn.cards}
+              icons={[
+                Laptop,
+                FolderKanban,
+                Presentation,
+                MessagesSquare,
+                Palette,
+                Handshake,
+                Building2,
+              ]}
+              line="economy"
+            />
+          </SectionBox>
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox
+            content={skillEconomy.business}
+            line="economy"
+            media={
+              <Photo
+                item={photos.boardroom}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
+          />
+          <SectionBox content={skillEconomy.rural} line="economy" />
+        </div>
+      </Chapters>
       <CTABand
         content={contact.closing}
         line="economy"

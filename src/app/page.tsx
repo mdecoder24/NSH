@@ -11,11 +11,12 @@ import { ArrowLink } from "@/components/sections/ArrowLink";
 import { BharatSection } from "@/components/sections/BharatSection";
 import { CTABand } from "@/components/sections/CTABand";
 import { PillarGrid } from "@/components/sections/PillarGrid";
-import { RisingPillars } from "@/components/sections/RisingPillars";
-import { RowList } from "@/components/sections/RowList";
+import { Photo } from "@/components/gallery/Photo";
+import { audienceIcons } from "@/components/sections/audienceIcons";
+import { CtaButtons } from "@/components/sections/CtaButtons";
+import { InfoGrid } from "@/components/sections/InfoGrid";
+import { photos } from "@/config/gallery";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { ctaHref } from "@/config/site";
 import { getGallery } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/seo";
 import { sentences } from "@/lib/sentences";
@@ -29,62 +30,70 @@ export const metadata = pageMetadata({
 });
 
 const pillarText = {
-  school: [school.hero.title, school.hero.intro[1] ?? ""],
-  mentorship: [mentorship.hero.title, mentorship.hero.intro[3] ?? ""],
-  circle: [skillupCircle.hero.title, skillupCircle.hero.intro[0] ?? ""],
-  economy: [skillEconomy.hero.intro[0] ?? "", skillEconomy.hero.intro[2] ?? ""],
+  school: school.hero.label,
+  mentorship: mentorship.hero.label,
+  circle: skillupCircle.hero.label,
+  economy: skillEconomy.hero.title,
 };
 
 export default async function HomePage() {
   const gallery = await getGallery();
   return (
     <>
-      <Container className="relative pt-12 lg:min-h-[46rem] lg:pt-16">
-        <div className="relative lg:pointer-events-none lg:z-10">
-          <h1 className="text-hero">
+      <Container className="grid items-center gap-x-14 gap-y-10 pt-10 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          <h1 className="text-display">
             {sentences(about.intro.title).map((s) => (
               <span key={s} className="block">
                 {s}{" "}
               </span>
             ))}
           </h1>
-          <p className="enter-up mt-6 max-w-md text-lead text-ink xl:max-w-lg">
+          <p className="mt-6 max-w-xl text-lead text-ink">
             {about.intro.intro[0]}
           </p>
-          <div className="enter-up mt-8 flex flex-col gap-3 sm:flex-row lg:pointer-events-auto lg:w-fit">
-            <ButtonLink href={ctaHref("Partner With Us")}>
-              Partner With Us
-            </ButtonLink>
-            <ButtonLink
-              href={ctaHref("Join SkillUp Circle")}
-              variant="secondary"
-            >
-              Join SkillUp Circle
-            </ButtonLink>
-          </div>
+          <CtaButtons
+            labels={["Partner With Us", "Join SkillUp Circle"]}
+            className="mt-8"
+          />
         </div>
-        <RisingPillars
-          priority
-          className="mt-12 lg:absolute lg:inset-x-6 lg:bottom-0 lg:mt-0"
-        />
+        <div className="grid grid-cols-2 gap-4">
+          <Photo
+            item={photos.audience}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            ratio="aspect-[16/10]"
+            priority
+            className="col-span-2 rounded-panel"
+          />
+          <Photo
+            item={photos.programming}
+            sizes="(min-width: 1024px) 280px, 50vw"
+            ratio="aspect-[4/3]"
+            className="rounded-panel"
+          />
+          <Photo
+            item={photos.boardroom}
+            sizes="(min-width: 1024px) 280px, 50vw"
+            ratio="aspect-[4/3]"
+            className="rounded-panel"
+          />
+        </div>
       </Container>
+
+      <Section ruled>
+        <h2 className="mb-10 max-w-4xl text-h2">{about.intro.intro[5]}</h2>
+        <PillarGrid text={pillarText} />
+      </Section>
 
       <BharatSection />
 
       <Section ruled>
-        <h2 className="rise mb-12 max-w-6xl text-h1 md:mb-16">
-          {about.intro.intro[5]}
-        </h2>
-        <PillarGrid text={pillarText} />
-      </Section>
-
-      <section className="overflow-x-clip pb-16 md:pb-24">
-        <Container className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <SectionHeading title="Our Activities & Impact" line="school" />
           <ArrowLink href="/activities">Activities</ArrowLink>
-        </Container>
+        </div>
         <ActivityCarousel items={gallery} label="Our Activities & Impact" />
-      </section>
+      </Section>
 
       <Section ruled>
         <SectionHeading
@@ -92,17 +101,23 @@ export default async function HomePage() {
           title={about.serve.title}
           intro={about.serve.intro}
           line="school"
-          wide
-          className="mb-10 md:mb-12"
+          className="mb-10"
         />
-        <RowList cards={about.serve.cards} />
+        <InfoGrid
+          cards={about.serve.cards}
+          icons={audienceIcons}
+          line="school"
+          columns={3}
+        />
       </Section>
 
-      <CTABand
-        content={contact.closing}
-        line="school"
-        buttons={["Contact Our Team", "Become a Mentor"]}
-      />
+      <div className="[&>section]:pt-0">
+        <CTABand
+          content={contact.closing}
+          line="school"
+          buttons={["Contact Our Team", "Become a Mentor"]}
+        />
+      </div>
     </>
   );
 }

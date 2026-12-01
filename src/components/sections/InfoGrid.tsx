@@ -1,7 +1,6 @@
 import type { CardContent } from "@/content/types";
 import type { LucideIcon } from "lucide-react";
-import type { CSSProperties } from "react";
-import { lineText } from "@/config/lines";
+import { lineTint } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
 
@@ -9,26 +8,26 @@ export type InfoGridProps = {
   cards: CardContent[];
   icons: LucideIcon[];
   line: RouteLine;
+  columns?: 2 | 3;
+  className?: string;
 };
 
-/** Three-column bento. The first and last tiles widen so that every row is full. */
-export function InfoGrid({ cards, icons, line }: InfoGridProps) {
-  const spare = cards.length % 3;
-  const style = {
-    "--fill": `var(--color-fill-${line})`,
-    "--onfill":
-      line === "mentorship"
-        ? "var(--color-onfill-dark)"
-        : "var(--color-onfill)",
-  } as CSSProperties;
+/** Icon tiles of equal height. A lone last tile fills its row. */
+export function InfoGrid({
+  cards,
+  icons,
+  line,
+  columns = 2,
+  className,
+}: InfoGridProps) {
   return (
     <ul
-      style={style}
       className={cn(
-        "bento grid gap-3 md:grid-cols-2 lg:grid-cols-3",
-        "max-lg:md:[&>li:last-child:nth-child(odd)]:col-span-2",
-        spare > 0 && "lg:[&>li:first-child]:col-span-2",
-        spare === 1 && "lg:[&>li:last-child]:col-span-2",
+        "grid gap-4 md:grid-cols-2",
+        columns === 3
+          ? "lg:grid-cols-3 lg:[&>li:last-child:nth-child(3n+1)]:col-span-3 max-lg:md:[&>li:last-child:nth-child(odd)]:col-span-2"
+          : "md:[&>li:last-child:nth-child(odd)]:col-span-2",
+        className,
       )}
     >
       {cards.map((card, i) => {
@@ -36,24 +35,27 @@ export function InfoGrid({ cards, icons, line }: InfoGridProps) {
         return (
           <li
             key={card.title}
-            className="flex flex-col rounded-card bg-mist p-7 md:p-8 lg:min-h-64"
+            className="rounded-card border border-line bg-surface p-5 md:p-6"
           >
             {Icon ? (
-              <Icon
-                size={40}
-                strokeWidth={1.5}
+              <span
                 aria-hidden
-                className={cn("mb-8 transition-colors", lineText[line])}
-              />
+                className={cn(
+                  "mb-4 inline-flex size-12 items-center justify-center rounded-card",
+                  lineTint[line],
+                )}
+              >
+                <Icon size={24} strokeWidth={1.75} />
+              </span>
             ) : null}
-            <h3 className="mt-auto text-h3 transition-colors">{card.title}</h3>
+            <h3 className="text-h3">{card.title}</h3>
             {card.text.map((t) => (
-              <p key={t} className="mt-2 max-w-xl">
+              <p key={t} className="mt-2">
                 {t}
               </p>
             ))}
             {card.items.length ? (
-              <ul className="mt-3 list-disc space-y-1 pl-5">
+              <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-edge">
                 {card.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

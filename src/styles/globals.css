@@ -15,7 +15,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display font-extrabold text-balance text-ink;
+    @apply font-display font-bold text-balance text-ink;
   }
   p,
   li {
@@ -45,30 +45,6 @@
 }
 
 @layer components {
-  /* The slanted top of the logo's rising bar. */
-  .slant {
-    clip-path: polygon(0 var(--drop, 3.5rem), 100% 0, 100% 100%, 0 100%);
-    transition: clip-path 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .slant-side {
-    clip-path: polygon(0 3rem, 100% 0, 100% 100%, 0 100%);
-  }
-  a.slant:is(:hover, :focus-visible) {
-    --drop: 0rem;
-  }
-  @media (min-width: 64rem) {
-    .slant-side {
-      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
-    }
-  }
-  .tick {
-    display: inline-block;
-    flex-shrink: 0;
-    width: 0.625rem;
-    height: 1.125rem;
-    clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
-  }
-
   .panel {
     --btn: var(--color-fill-mentorship);
     --btn-ink: var(--color-onfill-dark);
@@ -96,54 +72,17 @@
     background: color-mix(in srgb, currentColor 12%, transparent);
   }
 
-  /* A photograph seen through the letters. */
-  .photo-text {
-    color: transparent;
-    background:
-      linear-gradient(
-        100deg,
-        rgb(240 130 20 / 0.82),
-        rgb(21 83 168 / 0.72) 45%,
-        rgb(13 107 61 / 0.82)
-      ),
-      url("/images/activities/auditorium-audience.webp") 50% 62% / cover;
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-  @media (forced-colors: active) {
-    .photo-text {
-      color: CanvasText;
-      background: none;
-    }
-  }
-
-  .bento > li {
+  /* Cards that are links lift slightly. */
+  .lift {
     transition:
-      background-color 250ms,
-      color 250ms;
+      transform 220ms ease-out,
+      box-shadow 220ms ease-out,
+      border-color 220ms;
   }
   @media (hover: hover) {
-    .bento > li:hover {
-      background: var(--fill);
-      color: var(--onfill);
-    }
-    .bento > li:hover :is(h3, svg) {
-      color: inherit;
-    }
-  }
-
-  .split:nth-child(even of .split) .split-media {
-    order: 2;
-  }
-
-  .bar {
-    clip-path: polygon(0 1.75rem, 100% 0, 100% 100%, 0 100%);
-  }
-
-  @media (min-width: 64rem) and (min-height: 45rem) {
-    .stack > li {
-      position: sticky;
-      top: calc(6rem + var(--i) * 1rem);
+    .lift:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
     }
   }
 
@@ -213,11 +152,6 @@
     transform: translateY(16px);
   }
 }
-@keyframes grow {
-  from {
-    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-  }
-}
 
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
@@ -225,14 +159,12 @@
       animation: enter-up 600ms ease-out backwards;
       animation-delay: calc(var(--i, 0) * 60ms);
     }
+    .chapter-shown {
+      animation: enter-up 400ms ease-out backwards;
+    }
     dialog[open] .menu-item {
       animation: enter-up 360ms ease-out backwards;
       animation-delay: calc(var(--i, 0) * 40ms);
-    }
-
-    .column-in {
-      animation: grow 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-      animation-delay: calc(var(--i, 0) * 110ms);
     }
 
     @supports (animation-timeline: view()) {
@@ -240,11 +172,6 @@
         animation: rise linear backwards;
         animation-timeline: view();
         animation-range: entry 0% entry min(100%, 10rem);
-      }
-      .bar {
-        animation: grow linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% entry calc(100% + 8rem);
       }
     }
   }

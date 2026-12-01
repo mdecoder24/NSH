@@ -3,23 +3,24 @@ import { Photo } from "@/components/gallery/Photo";
 import {
   Award,
   Briefcase,
+  Building2,
   CalendarDays,
   Compass,
   FolderKanban,
+  GraduationCap,
+  Handshake,
   Lightbulb,
   Network,
   Rocket,
 } from "lucide-react";
 import { skillupCircle } from "@/content/skillup-circle";
-import { Section } from "@/components/layout/Section";
-import { RailPage } from "@/components/layout/RailPage";
 import { InfoGrid } from "@/components/sections/InfoGrid";
+import { chapters } from "@/config/chapters";
+import { Chapters } from "@/components/layout/Chapters";
+import { SectionBox } from "@/components/sections/SectionBox";
 import { CTABand } from "@/components/sections/CTABand";
 import { Hero } from "@/components/sections/Hero";
 import { ProfessionNetwork } from "@/components/sections/ProfessionNetwork";
-import { SplitSection } from "@/components/sections/SplitSection";
-import { StackedSection } from "@/components/sections/StackedSection";
-import { StatementSection } from "@/components/sections/StatementSection";
 import { StepFlow } from "@/components/sections/StepFlow";
 import { TierList } from "@/components/sections/TierList";
 import { memberIcons } from "@/components/sections/memberIcons";
@@ -47,84 +48,77 @@ export default function SkillUpCirclePage() {
           />
         }
       />
-      <RailPage
-        line="circle"
-        sections={[
-          skillupCircle.why,
-          skillupCircle.members,
-          skillupCircle.benefits,
-          skillupCircle.activities,
-          skillupCircle.steps,
-          skillupCircle.membership,
-          skillupCircle.values,
-          skillupCircle.vision,
-        ]}
-      >
-        <StatementSection content={skillupCircle.why} line="circle" />
-        <StackedSection content={skillupCircle.members} line="circle">
-          <InfoGrid
-            icons={memberIcons}
-            cards={skillupCircle.members.cards}
-            line="circle"
-          />
-        </StackedSection>
-        <Section id={idea.id} ruled>
-          <div className="rise grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <h2 className="text-h2">{idea.title}</h2>
-              <p className="mt-4 text-lead font-medium text-ink">
-                {idea.intro[0]}
-              </p>
-              <p className="mt-12">{idea.intro[1]}</p>
-              <blockquote className="mt-4 max-w-4xl font-display text-h3 font-bold text-ink">
-                {idea.intro[2]}
-              </blockquote>
-            </div>
-            <ProfessionNetwork />
-          </div>
-        </Section>
-        <StackedSection content={skillupCircle.benefits} line="circle">
-          <InfoGrid
-            cards={skillupCircle.benefits.cards}
-            icons={[
-              Network,
-              Lightbulb,
-              Compass,
-              FolderKanban,
-              Briefcase,
-              Rocket,
-              CalendarDays,
-              Award,
-            ]}
-            line="circle"
-          />
-        </StackedSection>
-        <StackedSection content={skillupCircle.activities} line="circle" />
-        <StackedSection content={skillupCircle.steps} line="circle">
-          <StepFlow steps={skillupCircle.steps.cards} line="circle" />
-        </StackedSection>
-        <StackedSection content={skillupCircle.membership} line="circle">
-          <TierList cards={skillupCircle.membership.cards} />
-        </StackedSection>
-        <StackedSection content={skillupCircle.values} line="circle">
-          <InfoGrid
-            cards={skillupCircle.values.cards}
-            icons={[]}
-            line="circle"
-          />
-        </StackedSection>
-        <SplitSection
-          content={skillupCircle.vision}
-          line="circle"
-          media={
-            <Photo
-              item={photos.auditorium}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
+      <Chapters names={chapters.circle} line="circle">
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox content={skillupCircle.why} line="circle" />
+          <SectionBox content={skillupCircle.members} line="circle">
+            <InfoGrid
+              icons={memberIcons}
+              cards={skillupCircle.members.cards}
+              line="circle"
             />
-          }
-        />
-      </RailPage>
+          </SectionBox>
+          <SectionBox
+            content={{ ...idea, intro: idea.intro.slice(0, 2) }}
+            line="circle"
+          >
+            <blockquote className="rounded-card bg-growth/10 p-6 font-display text-h3 font-semibold text-ink md:p-8">
+              {idea.intro[2]}
+            </blockquote>
+            <ProfessionNetwork />
+          </SectionBox>
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox content={skillupCircle.benefits} line="circle">
+            <InfoGrid
+              cards={skillupCircle.benefits.cards}
+              icons={[
+                Network,
+                Lightbulb,
+                Compass,
+                FolderKanban,
+                Briefcase,
+                Rocket,
+                CalendarDays,
+                Award,
+              ]}
+              line="circle"
+            />
+          </SectionBox>
+          <SectionBox content={skillupCircle.activities} line="circle" />
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox content={skillupCircle.steps} line="circle">
+            <StepFlow steps={skillupCircle.steps.cards} line="circle" />
+          </SectionBox>
+          <SectionBox content={skillupCircle.membership} line="circle">
+            <TierList
+              cards={skillupCircle.membership.cards}
+              icons={[GraduationCap, Briefcase, Handshake, Rocket, Building2]}
+            />
+          </SectionBox>
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox content={skillupCircle.values} line="circle">
+            <InfoGrid
+              cards={skillupCircle.values.cards}
+              icons={[]}
+              line="circle"
+            />
+          </SectionBox>
+          <SectionBox
+            content={skillupCircle.vision}
+            line="circle"
+            media={
+              <Photo
+                item={photos.auditorium}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
+          />
+        </div>
+      </Chapters>
       <CTABand content={skillupCircle.join} line="circle" />
     </>
   );

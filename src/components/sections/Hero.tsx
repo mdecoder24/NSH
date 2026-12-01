@@ -13,29 +13,33 @@ export type HeroProps = {
   media: ReactNode;
   /** Paragraphs kept in the panel; the rest follow below it. */
   lead?: number;
+  children?: ReactNode;
 };
 
-/** The page's colour, edge to edge, with a slanted photograph bleeding off the right. */
-export function Hero({ content, line, media, lead = 1 }: HeroProps) {
+/** The page's opening panel in its pillar colour, then its introduction. */
+export function Hero({ content, line, media, lead = 1, children }: HeroProps) {
   const [first, ...others] = content.intro.slice(lead);
   return (
     <>
-      <div className={cn("relative overflow-hidden", linePanel[line])}>
-        <Container className="py-14 md:py-20 lg:flex lg:min-h-[38rem] lg:items-center">
-          <div className="lg:w-[56%] lg:pr-10">
+      <Container className="pt-4 md:pt-6">
+        <div
+          className={cn(
+            "grid gap-8 rounded-panel p-5 pt-9 sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12 lg:p-6 lg:pl-14",
+            linePanel[line],
+          )}
+        >
+          <div className="lg:py-10">
             {content.label !== content.title ? (
-              <p className="enter-up mb-5 text-lead font-semibold">
-                {content.label}
-              </p>
+              <p className="mb-3 text-lead font-semibold">{content.label}</p>
             ) : null}
-            <h1 className="text-hero">
+            <h1 className="text-h1">
               {sentences(content.title).map((s) => (
                 <span key={s} className="inline-block md:block">
                   {s}{" "}
                 </span>
               ))}
             </h1>
-            <div className="enter-up mt-7 max-w-xl space-y-3">
+            <div className="mt-5 max-w-xl space-y-3">
               {content.intro.slice(0, lead).map((p) => (
                 <p key={p} className="text-lead">
                   {p}
@@ -43,40 +47,40 @@ export function Hero({ content, line, media, lead = 1 }: HeroProps) {
               ))}
             </div>
             {content.buttons.length ? (
-              <CtaButtons
-                labels={content.buttons}
-                panel
-                className="enter-up mt-9"
-              />
+              <CtaButtons labels={content.buttons} panel className="mt-8" />
             ) : null}
           </div>
-        </Container>
-        <div className="slant-side lg:absolute lg:inset-y-0 lg:right-0 lg:w-[43%] [&>div]:rounded-none lg:[&>div]:size-full">
-          {media}
+          <div className="lg:h-full lg:min-h-[28rem] lg:[&>.photo]:aspect-auto lg:[&>.photo]:h-full">
+            {media}
+          </div>
         </div>
-      </div>
-      {first ? (
-        <Container className="py-14 md:py-20">
-          <p className="max-w-5xl font-display text-h2 font-bold text-ink">
-            {first}
-          </p>
-          {others.length ? (
-            <div
-              className={cn(
-                "mt-8 grid gap-x-16 gap-y-5",
-                others.length > 1 && "md:grid-cols-2",
-                others.length === 3 && "lg:grid-cols-3",
-              )}
-            >
-              {others.map((p) => (
-                <p key={p} className="max-w-3xl text-lead">
-                  {p}
-                </p>
-              ))}
-            </div>
-          ) : null}
-        </Container>
-      ) : null}
+      </Container>
+      <Container className="py-12 md:py-16">
+        {first ? (
+          <div
+            className={cn(
+              "grid gap-x-14 gap-y-6",
+              others.length > 0 && "lg:grid-cols-2",
+            )}
+          >
+            <p className="font-display text-h2 font-bold text-ink">{first}</p>
+            {others.length ? (
+              <div
+                className={cn(
+                  "grid content-start gap-x-10 gap-y-5",
+                  others.length > 1 && "md:grid-cols-2",
+                  others.length === 3 && "md:[&>p:last-child]:col-span-2",
+                )}
+              >
+                {others.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        {children ? <div className="mt-10">{children}</div> : null}
+      </Container>
     </>
   );
 }

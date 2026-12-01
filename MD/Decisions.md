@@ -107,6 +107,12 @@ Context: Kushwant rejected the flat card design outright. It looked like a templ
 Decision: one motif from the client logo, the slanted rising bar, used for pillar columns, photo crops, steps and the closing band. Palette taken from the logo (blue, gold, navy; green kept). Solid colour panels, one per pillar, with fixed fills in both themes. Larger type and photos, bento cards, typographic rows. The side section map becomes a sticky bar. Copy, order, forms and routes unchanged. Home shows the pillars in the hero, so EcosystemGraphic is replaced by RisingPillars.
 Rejected: 3D (D-024), stock photos, new fonts or packages.
 Chosen by: human (request), Claude Opus 5.5 (design)
+D-027 · Chapters and one box per section
+Date: 2026-12-01 · Status: Proposed (better plan and separation of content requested by Kushwant; details need sign-off). Supersedes D-021 and the layout of D-026; keeps the D-026 palette.
+Decision: see UI_PLAN.md. About and the pillar pages are split into chapters shown one at a time (client component Chapters; all text stays in the HTML, deep links open the right chapter, and without JavaScript every chapter shows). Every section is a bordered box with its title left and content right. One pattern per content type. Smaller headings, rounded corners, no slanted crops, one soft shadow.
+Why: pages ran to 10 sections and 10,000px with no boundaries.
+Rejected: separate routes per chapter (changes ARCHITECTURE routes), accordions everywhere (hides too much).
+Chosen by: human (request), Claude Opus 5.5 (details)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy

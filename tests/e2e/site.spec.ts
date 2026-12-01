@@ -173,6 +173,12 @@ test("skill tabs use arrow keys; lightbox uses arrows and Escape", async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/school-skill-development", { waitUntil: "networkidle" });
+  await page.waitForTimeout(800);
+  await page
+    .getByRole("navigation", { name: "Chapters" })
+    .getByRole("link", { name: "Programs" })
+    .click();
+  await expect(page.locator("#area-tab-0")).toBeVisible();
   await page.locator("#area-tab-0").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.locator("#area-tab-1")).toHaveAttribute(
@@ -219,20 +225,82 @@ test("no sideways scroll on a phone with motion on", async ({ page }) => {
   }
 });
 
-test("the section map jumps to a section and marks it", async ({ page }) => {
+test("chapters show one at a time and deep links open the right one", async ({
+  page,
+}) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/school-skill-development", { waitUntil: "load" });
     await page.waitForTimeout(800);
-    const map = page.getByRole("navigation", { name: "On this page" });
-    const link = map
-      .getByRole("link", { name: "How Our Programs Work" })
-      .locator("visible=true");
-    await link.click();
+    await expect(page.locator("[data-chapter]:visible")).toHaveCount(1);
+    const bar = page.getByRole("navigation", { name: "Chapters" });
+    await bar.getByRole("link", { name: "How It Works" }).click();
     await expect(page.locator("#how-it-works")).toBeInViewport();
-    await expect(
-      map.locator('a[href="#how-it-works"][aria-current="location"]').first(),
-    ).toBeAttached();
+    await expect(page.locator("[data-chapter]:visible")).toHaveCount(1);
+    await page.goBack();
+    await page.goto("/skillup-circle#membership-model", { waitUntil: "load" });
+    await expect(page.locator("#membership-model")).toBeInViewport();
+    await page.goto("/mentorship", { waitUntil: "load" });
+    await page.waitForTimeout(800);
+    await page.getByRole("link", { name: "Explore Mentorship" }).click();
+    await expect(page.locator("#offers")).toBeInViewport();
+  }
+});
+
+test("without JavaScript every chapter is readable", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  // Sections per chapter, from MD/UI_PLAN.md: nothing may go missing.
+  const plan = {
+    "/about": [2, 2, 1, 2],
+    "/school-skill-development": [2, 2, 3, 2],
+    "/mentorship": [2, 2, 2, 3],
+    "/skillup-circle": [3, 2, 2, 2],
+    "/skill-economy": [1, 1, 1, 2],
+  };
+  for (const [path, counts] of Object.entries(plan)) {
+    await page.goto(path);
+    const panels = await page.locator("[data-chapter]").all();
+    expect(panels.length, path).toBe(counts.length);
+    for (const [i, panel] of panels.entries()) {
+      await expect(panel).toBeVisible();
+      await expect(panel.locator("section")).toHaveCount(counts[i] ?? 0);
+    }
+  }
+  await context.close();
+});
+
+test("every chapter passes the accessibility check in both themes", async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const theme of ["light", "dark"]) {
+    await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+    for (const path of paths.slice(1, 6)) {
+      await page.goto(path, { waitUntil: "load" });
+      await page.waitForTimeout(600);
+      for (const link of await page
+        .getByRole("navigation", { name: "Chapters" })
+        .getByRole("link")
+        .all()) {
+        await link.click();
+        await expect(link).toHaveAttribute("aria-current", "true");
+        await expect(link).toHaveCSS(
+          "color",
+          path === "/mentorship" ? "rgb(11, 23, 48)" : "rgb(248, 250, 252)",
+        );
+        const axe = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze();
+        expect(
+          axe.violations.map(
+            (v) =>
+              `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`,
+          ),
+        ).toEqual([]);
+      }
+    }
   }
 });
 
@@ -243,38 +311,6 @@ test("Bharat 2047 names the whole community", async ({ page }) => {
     section.getByRole("heading", { level: 2, name: "Bharat 2047" }),
   ).toBeVisible();
   await expect(section.getByRole("listitem")).toHaveCount(8);
-});
-
-test("hero text and pillar columns never overlap", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [1024, 1152, 1280, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/", { waitUntil: "load" });
-    const hits = await page.evaluate(() => {
-      const rect = (e: Element) => {
-        const r = document.createRange();
-        r.selectNodeContents(e);
-        return r.getBoundingClientRect();
-      };
-      const text = [
-        ...document.querySelectorAll("h1 > span"),
-        ...document.querySelectorAll("h1 ~ p, h1 ~ div > a"),
-      ].map(rect);
-      const bars = [...document.querySelectorAll("main ul.grid-cols-4 a")]
-        .slice(0, 4)
-        .map((e) => e.getBoundingClientRect());
-      return text.flatMap((a) =>
-        bars.filter(
-          (b) =>
-            a.left < b.right &&
-            a.right > b.left &&
-            a.top < b.bottom &&
-            a.bottom > b.top,
-        ),
-      ).length;
-    });
-    expect(hits, String(width)).toBe(0);
-  }
 });
 
 for (const path of paths) {
