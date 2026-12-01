@@ -10,15 +10,13 @@ import {
 import { mentorship } from "@/content/mentorship";
 import { Photo } from "@/components/gallery/Photo";
 import { CareerPathway } from "@/components/sections/CareerPathway";
-import { RailPage } from "@/components/layout/RailPage";
 import { InfoGrid } from "@/components/sections/InfoGrid";
+import { chapters } from "@/config/chapters";
+import { Chapters } from "@/components/layout/Chapters";
+import { SectionBox } from "@/components/sections/SectionBox";
 import { CTABand } from "@/components/sections/CTABand";
 import { Hero } from "@/components/sections/Hero";
-import { SplitSection } from "@/components/sections/SplitSection";
-import { StackedSection } from "@/components/sections/StackedSection";
-import { StatementSection } from "@/components/sections/StatementSection";
 import { StepFlow } from "@/components/sections/StepFlow";
-import { Container } from "@/components/layout/Container";
 import { photos } from "@/config/gallery";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,101 +40,95 @@ export default function MentorshipPage() {
             priority
           />
         }
-      />
-      <Container className="pb-16 md:pb-20">
-        <CareerPathway />
-      </Container>
-      <RailPage
-        line="mentorship"
-        sections={[
-          mentorship.why,
-          mentorship.offers,
-          mentorship.masterclasses,
-          mentorship.career,
-          mentorship.approach,
-          mentorship.network,
-          mentorship.rural,
-          mentorship.mentor,
-          mentorship.partner,
-        ]}
       >
-        <SplitSection
-          content={mentorship.why}
-          line="mentorship"
-          media={
-            <Photo
-              item={photos.boardroom}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
-            />
-          }
-        />
-        <StackedSection content={mentorship.offers} line="mentorship">
-          <InfoGrid
-            cards={mentorship.offers.cards}
-            icons={[
-              Presentation,
-              Code2,
-              MessagesSquare,
-              Compass,
-              FileText,
-              Building2,
-              Lightbulb,
-            ]}
+        <CareerPathway />
+      </Hero>
+      <Chapters names={chapters.mentorship} line="mentorship">
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox
+            content={mentorship.why}
             line="mentorship"
+            media={
+              <Photo
+                item={photos.boardroom}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
           />
-        </StackedSection>
-        <SplitSection
-          content={mentorship.masterclasses}
-          line="mentorship"
+          <SectionBox content={mentorship.offers} line="mentorship">
+            <InfoGrid
+              cards={mentorship.offers.cards}
+              icons={[
+                Presentation,
+                Code2,
+                MessagesSquare,
+                Compass,
+                FileText,
+                Building2,
+                Lightbulb,
+              ]}
+              line="mentorship"
+            />
+          </SectionBox>
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox
+            content={mentorship.masterclasses}
+            line="mentorship"
 
-          media={
-            <Photo
-              item={photos.interaction}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
-            />
-          }
-        />
-        <SplitSection
-          content={mentorship.career}
-          line="mentorship"
-          media={
-            <Photo
-              item={photos.audience}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
-            />
-          }
-        />
-        <StackedSection content={mentorship.approach} line="mentorship">
-          <StepFlow steps={mentorship.approach.cards} line="mentorship" />
-        </StackedSection>
-        <StackedSection content={mentorship.network} line="mentorship" />
-        <SplitSection
-          content={mentorship.rural}
-          line="mentorship"
-          media={
-            <Photo
-              item={photos.programming}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
-            />
-          }
-        />
-        <SplitSection
-          content={mentorship.mentor}
-          line="mentorship"
-          media={
-            <Photo
-              item={photos.lecture}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              ratio="aspect-[4/3] lg:aspect-square"
-            />
-          }
-        />
-        <StatementSection content={mentorship.partner} line="mentorship" />
-      </RailPage>
+            media={
+              <Photo
+                item={photos.interaction}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
+          />
+          <SectionBox
+            content={mentorship.career}
+            line="mentorship"
+            media={
+              <Photo
+                item={photos.audience}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
+          />
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox content={mentorship.approach} line="mentorship">
+            <StepFlow steps={mentorship.approach.cards} line="mentorship" />
+          </SectionBox>
+          <SectionBox content={mentorship.network} line="mentorship" />
+        </div>
+        <div className="grid gap-5 md:gap-6">
+          <SectionBox
+            content={mentorship.rural}
+            line="mentorship"
+            media={
+              <Photo
+                item={photos.programming}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
+          />
+          <SectionBox
+            content={mentorship.mentor}
+            line="mentorship"
+            media={
+              <Photo
+                item={photos.lecture}
+                sizes="(min-width: 1024px) 380px, 100vw"
+                ratio="aspect-[4/3]"
+              />
+            }
+          />
+          <SectionBox content={mentorship.partner} line="mentorship" />
+        </div>
+      </Chapters>
       <CTABand
         content={mentorship.cta}
         line="mentorship"

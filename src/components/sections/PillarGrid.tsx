@@ -1,46 +1,42 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { CSSProperties } from "react";
 import { Photo } from "@/components/gallery/Photo";
-import { linePanel } from "@/config/lines";
+import { lineBg } from "@/config/lines";
 import { pillarPhotos } from "@/config/pillarPhotos";
 import { pillars, type RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
 
-export type PillarGridProps = { text: Record<RouteLine, string[]> };
+export type PillarGridProps = { text: Record<RouteLine, string> };
 
-/** One full-width colour panel per pillar; on tall screens they stack as you scroll. */
+/** The four pillars side by side: photo, name, one line. */
 export function PillarGrid({ text }: PillarGridProps) {
   return (
-    <ul className="stack grid gap-4">
-      {pillars.map((p, i) => (
-        <li key={p.href} style={{ "--i": i } as CSSProperties}>
+    <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {pillars.map((p) => (
+        <li key={p.href}>
           <Link
             href={p.href}
-            className={cn(
-              "group relative grid overflow-hidden lg:min-h-[32rem] lg:grid-cols-[1.1fr_1fr]",
-              linePanel[p.line],
-            )}
+            className="lift group flex h-full flex-col overflow-hidden rounded-panel border border-line bg-surface"
           >
-            <div className="flex flex-col p-7 md:p-12">
-              <span className="text-lead font-semibold">{p.name}</span>
-              <h3 className="mt-4 text-h2">{text[p.line][0]}</h3>
-              <p className="mt-4 mb-6 max-w-xl text-lead">{text[p.line][1]}</p>
+            <Photo
+              item={{ ...pillarPhotos[p.line], alt: "" }}
+              sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
+              ratio="aspect-[3/2]"
+              className="rounded-none"
+            />
+            <span aria-hidden className={cn("h-1.5 w-full", lineBg[p.line])} />
+            <span className="flex flex-1 flex-col p-6">
+              <span className="font-display text-h3 font-bold text-ink">
+                {p.name}
+              </span>
+              <span className="mt-2">{text[p.line]}</span>
               <ArrowRight
-                size={44}
+                size={24}
                 strokeWidth={1.75}
                 aria-hidden
-                className="mt-8 shrink-0 transition group-hover:translate-x-3 lg:mt-auto"
+                className="mt-auto box-content pt-5 text-primary transition group-hover:translate-x-1"
               />
-            </div>
-            <div className="slant-side min-h-64">
-              <Photo
-                item={{ ...pillarPhotos[p.line], alt: "" }}
-                sizes="(min-width: 1024px) 640px, 100vw"
-                ratio="aspect-[3/2] lg:aspect-auto lg:h-full"
-                className="rounded-none"
-              />
-            </div>
+            </span>
           </Link>
         </li>
       ))}

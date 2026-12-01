@@ -24,32 +24,30 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --text-hero: clamp(2.5rem, 1rem + 4vw, 4.5rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.04em;
-  --text-display: clamp(3.25rem, 15.6vw, 14.1rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.05em;
-  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
-  --text-h1--line-height: 1.07;
+  --text-display: clamp(2.5rem, 1.9rem + 1.7vw, 3.125rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.125rem, 1.6rem + 2.1vw, 3.25rem);
+  --text-h1--line-height: 1.1;
   --text-h1--letter-spacing: -0.03em;
-  --text-h2: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
-  --text-h2--line-height: 1.12;
+  --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.025em;
-  --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
   --text-h3--line-height: 1.25;
   --text-h3--letter-spacing: -0.015em;
   --text-h4: 1.0625rem;
   --text-h4--line-height: 1.4;
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-lead--line-height: 1.6;
   --text-body: 1rem;
   --text-body--line-height: 1.65;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
-  --radius-card: 0.25rem;
-  --radius-control: 0.25rem;
+  --radius-card: 0.875rem;
+  --radius-panel: 1.5rem;
+  --radius-control: 0.625rem;
   /* Flat: D-024. */
   --shadow-card:
     0 1px 2px rgb(20 28 84 / 0.05), 0 4px 16px rgb(20 28 84 / 0.06);

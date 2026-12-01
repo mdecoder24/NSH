@@ -21,3 +21,11 @@ export const linePanel: Record<RouteLine, string> = {
   circle: "panel bg-fill-circle",
   economy: "panel bg-fill-economy",
 };
+
+/** Soft tint with readable text, for icons and callouts. */
+export const lineTint: Record<RouteLine, string> = {
+  school: "bg-primary/10 text-primary",
+  mentorship: "bg-accent/20 text-ink",
+  circle: "bg-growth/10 text-growth",
+  economy: "bg-ink/10 text-ink",
+};

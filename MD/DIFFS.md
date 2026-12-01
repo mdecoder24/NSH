@@ -9,6 +9,7 @@
 
 | Date (IST) | Commit | Branch / PR | ROADMAP ID | Summary | Files touched | Written by (model) | Approved by | CHECKLIST |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | `———` (not yet committed) | `feat/p-12-gallery-clarity` | D-027 | Chapters and section boxes | tokens, globals, layout, sections, carousel, pages, e2e | Claude Opus 5.5 | pending | 58 E2E; Lighthouse not run |
 | 2026-12-01 | `———` (not yet committed) | `main` | D-026 | Full redesign: rising bars | tokens, globals, layout, sections, gallery, all pages, e2e | Claude Opus 5.5 | pending | 57 E2E; Lighthouse not run |
 | 2026-12-01 | `———` (not yet committed) | `main` | D-025 | Dark mode | tokens, globals, layout, Header, ThemeToggle, theme config, two drawings, e2e | Claude Opus 5.5 | pending | 56 E2E; Lighthouse not run |
 | 2026-12-01 | `———` (not yet committed) | `main` | D-024 | 3D removed, flat design | scene3d, three, illustrations, sections, ui, gallery, styles, e2e | Claude Opus 5.5 | pending | 44 E2E; Lighthouse not run |

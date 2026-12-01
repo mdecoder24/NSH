@@ -48,6 +48,8 @@ Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprin
 
 Flat design (D-024, requested): all 3D from D-019, D-020 and D-023 removed; it remains in git at 57006e0. Photos in heroes and pillar cards, flat buttons, short fade on scroll.
 
+Chapters (D-027, needs sign-off, uncommitted): see UI_PLAN.md. About and pillar pages show one chapter at a time; each section is one outlined box (SectionBox). Removed RailPage, SectionRail, RisingPillars, RowList, SplitSection, StackedSection, StatementSection. Pass Chapters real elements, never keyless fragments: RSC flattens them and content is lost. Uncommitted P-12 gallery edits by Kushwant are in the same tree. 58 browser tests.
+
 Redesign (D-026, needs sign-off): rising-bar motif and colours from the client logo, solid pillar panels, RisingPillars, RowList, sticky section bar. Removed EcosystemGraphic, Station, IconBadge, Reveal; ARCHITECTURE and CLAUDE section 5 still name some of these, and `motion` may now be unused. 57 browser tests.
 
 Dark mode (D-025): tokens under `[data-theme="dark"]`, header toggle, saved per browser; white is the default. 56 browser tests pass, including axe in dark on every route at 360 and 1280 px. Palette needs sign-off.

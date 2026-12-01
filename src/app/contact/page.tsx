@@ -14,7 +14,7 @@ import { Container } from "@/components/layout/Container";
 import { InfoGrid } from "@/components/sections/InfoGrid";
 import { CTABand } from "@/components/sections/CTABand";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { StackedSection } from "@/components/sections/StackedSection";
+import { SectionBox } from "@/components/sections/SectionBox";
 import { pageMetadata } from "@/lib/seo";
 import { sentences } from "@/lib/sentences";
 
@@ -28,7 +28,7 @@ export default function ContactPage() {
   return (
     <>
       <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
-        <h1 className="max-w-6xl text-hero">
+        <h1 className="text-h1">
           {sentences(contact.hero.title).map((s) => (
             <span key={s} className="md:block">
               {s}{" "}
@@ -68,23 +68,27 @@ export default function ContactPage() {
           </div>
         </div>
       </Container>
-      <StackedSection content={contact.connect} line="school" />
-      <StackedSection content={contact.partner} line="school">
-        <InfoGrid
-          line="school"
-          cards={contact.partner.cards}
-          icons={[
-            School,
-            BookOpen,
-            GraduationCap,
-            Building2,
-            HeartHandshake,
-            LineChart,
-            Users,
-          ]}
-        />
-      </StackedSection>
-      <StackedSection content={contact.together} line="school" />
+      <div className="pb-4">
+        <Container className="grid gap-5 md:gap-6">
+          <SectionBox content={contact.connect} line="school" />
+          <SectionBox content={contact.partner} line="school">
+            <InfoGrid
+              line="school"
+              cards={contact.partner.cards}
+              icons={[
+                School,
+                BookOpen,
+                GraduationCap,
+                Building2,
+                HeartHandshake,
+                LineChart,
+                Users,
+              ]}
+            />
+          </SectionBox>
+          <SectionBox content={contact.together} line="school" />
+        </Container>
+      </div>
       <CTABand
         content={contact.closing}
         line="school"

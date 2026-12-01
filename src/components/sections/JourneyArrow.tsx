@@ -1,40 +1,52 @@
-import { Briefcase, Lightbulb, TrendingUp, Wallet, Wrench } from "lucide-react";
-import type { CSSProperties } from "react";
-import { linePanel } from "@/config/lines";
+import {
+  ArrowRight,
+  Briefcase,
+  Lightbulb,
+  TrendingUp,
+  Wallet,
+  Wrench,
+} from "lucide-react";
+import { lineTint } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 // Labels from the blueprint's design guideline: Skills → Opportunities → Projects → Earnings → Growth.
-const stops: { name: string; icon: typeof Wrench; line: RouteLine }[] = [
-  { name: "Skills", icon: Wrench, line: "economy" },
-  { name: "Opportunities", icon: Lightbulb, line: "school" },
-  { name: "Projects", icon: Briefcase, line: "school" },
-  { name: "Earnings", icon: Wallet, line: "circle" },
-  { name: "Growth", icon: TrendingUp, line: "mentorship" },
+const stops = [
+  { name: "Skills", icon: Wrench, line: "economy" as RouteLine },
+  { name: "Opportunities", icon: Lightbulb, line: "school" as RouteLine },
+  { name: "Projects", icon: Briefcase, line: "school" as RouteLine },
+  { name: "Earnings", icon: Wallet, line: "circle" as RouteLine },
+  { name: "Growth", icon: TrendingUp, line: "mentorship" as RouteLine },
 ];
 
-/** From skills to growth as five rising bars. */
 export function JourneyArrow() {
   return (
-    <ol className="grid gap-2 sm:h-88 sm:grid-cols-5 sm:items-end">
+    <ol className="grid gap-3 sm:auto-cols-fr sm:grid-flow-col">
       {stops.map(({ name, icon: Icon, line }, i) => (
         <li
           key={name}
-          style={
-            {
-              "--h": `${9 + i * 3.25}rem`,
-              "--w": `${52 + i * 12}%`,
-            } as CSSProperties
-          }
-          className={cn(
-            "bar flex w-(--w) flex-col justify-end gap-2 p-5 pt-9 sm:h-(--h) sm:w-full",
-            linePanel[line],
-          )}
+          className="relative flex items-center gap-4 rounded-card border border-line bg-surface p-4 sm:flex-col sm:items-start lg:p-6"
         >
-          <Icon size={32} strokeWidth={1.5} aria-hidden />
-          <span className="font-display text-h4 font-extrabold lg:text-h3">
+          <span
+            aria-hidden
+            className={cn(
+              "inline-flex size-12 shrink-0 items-center justify-center rounded-card",
+              lineTint[line],
+            )}
+          >
+            <Icon size={24} strokeWidth={1.75} />
+          </span>
+          <span className="font-display text-h4 font-bold break-words text-ink lg:text-h3">
             {name}
           </span>
+          {i < stops.length - 1 ? (
+            <ArrowRight
+              size={20}
+              strokeWidth={2}
+              aria-hidden
+              className="absolute right-5 text-muted max-sm:rotate-90 sm:top-7 lg:top-10"
+            />
+          ) : null}
         </li>
       ))}
     </ol>

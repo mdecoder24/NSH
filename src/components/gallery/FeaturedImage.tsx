@@ -10,8 +10,11 @@ export function FeaturedImage({ item, priority }: FeaturedImageProps) {
       <Photo
         item={item}
         priority={priority}
-        ratio="aspect-[4/3] md:aspect-[21/9]"
-        sizes="(min-width: 1280px) 1232px, 100vw"
+        ratio="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9]"
+        sizes="(min-width: 1280px) 1232px, (min-width: 768px) 90vw, 100vw"
+        objectPosition={
+          item.id === "auditorium-audience" ? "50% 58%" : "center"
+        }
       />
       <figcaption>
         <Caption item={item} />
