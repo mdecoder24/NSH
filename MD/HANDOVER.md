@@ -7,21 +7,19 @@
 
 ## Snapshot
 - **Last updated:** 2026-12-01
-- **Updated by:** Claude Opus 5.5 (docs setup session)
-- **Current phase:** Phase 0 — Foundation
-- **Current task:** none in progress
-- **Next task:** `F-01` Scaffold Next.js 15 + TS + Tailwind v4 + pnpm
-- **Branch:** `main` (no code yet)
+- **Updated by:** Claude Opus 5.5 via Claude Code
+- **Current phase:** Phase 1, code complete and awaiting human review
+- **Current task:** F-01 to P-21 in REVIEW (one-task rule and feature-branch rule waived by Kushwant for this run)
+- **Next task:** P-22 (Lighthouse not yet run), then P-23
+- **Branch:** `main` (uncommitted)
 - **Live URL:** none yet · **Preview URL:** none yet
 
 ## What exists right now
-- [x] Client blueprint `NSH_BP.docx` (all page copy + design guidelines)
-- [x] 15 governance/context docs (this set)
-- [ ] Repo scaffold
-- [ ] Supabase project
-- [ ] Vercel project
-- [ ] Resend account + verified sending domain
-- [ ] Activity photos collected into `/public/images/activities/` (11 images were embedded in the blueprint — export originals in full resolution from the client)
+- [x] Client blueprint `NSH_BP.docx`, governance docs
+- [x] Next.js site: 11 pages, 4 forms, gallery, security chain, unit and E2E tests
+- [x] Migration 0001 written, **never executed** (no Supabase project, Docker off)
+- [ ] Supabase project · [ ] Vercel project · [ ] Resend account
+- [ ] Full-resolution activity photos (blueprint copies are 780–1424 px wide)
 
 ## Open questions for the client (blockers)
 | # | Question | Blocks |
@@ -35,6 +33,10 @@
 | Q7 | Who receives enquiry emails? One inbox or per-interest routing? | P-15 |
 | Q8 | Social media links | Footer |
 | Q9 | SkillUp Circle fees/benefits (only needed for Phase 2) | Phase 2 unlock |
+| Q10 | The blueprint's Skill Economy section 5 stops mid-sentence ("…talent beyond major"). Send the rest, and its closing CTA | Skill Economy page |
+| Q11 | `NSH Logo.jpeg` is a 3D mockup on black and reads "NovaSKillHub" (capital K). Supply a flat SVG for white and confirm the spelling | Header, favicon, D-014 |
+| Q12 | Confirm subjects in the seven published photos are adults who agreed to publication | P-13 |
+| Q13 | Legal review of the privacy notice wording | P-20 |
 
 ## Known gotchas
 - The blueprint's top-level numbering restarts (About = 1, School = 3, Mentorship = 4, SkillUp = 5, Skill Economy & Contact unnumbered). Use page names, not numbers, when referencing.
@@ -42,12 +44,18 @@
 - Don't invent stats or testimonials — the client explicitly wants authenticity.
 
 ## Last session summary
-Created the documentation set (CONSTRAINTS, ARCHITECTURE, DECISIONS, FLOW, CLAUDE/AGENTS, HANDOVER, CHECKLIST, BUGS, ROADMAP, ROLLBACK, DEPENDENCIES, DIFFS, ENV.template, MODELS, MENTAL-MODEL) from the NSH Blueprint. Tech stack chosen and logged in DECISIONS D-001…D-015. Brand colours are provisional (D-014).
+Built F-01 to P-21 on `main`. Copy in `/content` was generated from the blueprint and checked line by line. Typecheck, lint, build, 11 unit tests and 42 browser tests pass, including axe at 360, 768 and 1280 px.
+
+3D pass (D-019, awaiting sign-off): live WebGL scenes on Home and the four pillar pages, curved photo wall, coverflow carousel, tilting cards, raised buttons. Re-capture stills from /_dev/scenes (dev only) after changing a scene.
+
+Depth and motion pass (D-020, awaiting sign-off): layered shadows, scroll-driven entrances, hover and press states; CSS only.
+
+Not verified: entrances in Safari and Firefox (only Chrome tested), frame rate on real low-end phones, database inserts, RLS, rate limiting, emails (need Supabase and Resend), and Lighthouse scores.
 
 ## Next session should
-1. Read CONSTRAINTS.md and ROADMAP.md.
-2. Do **F-01** only.
-3. Update this file + DIFFS.md.
+1. Review the site against the blueprint, page by page.
+2. Connect Supabase, run the migration, then CHECKLIST §3 and §4.
+3. Schedule `purge_ip_hashes()` daily.
 
 ---
 

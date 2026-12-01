@@ -9,6 +9,9 @@
 
 | Date (IST) | Commit | Branch / PR | ROADMAP ID | Summary | Files touched | Written by (model) | Approved by | CHECKLIST |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | `———` (not yet committed) | `main` | D-020 | Shadow tokens, motion system, icon balls | styles, ui, sections, gallery, layout, forms | Claude Opus 5.5 | pending | 42 E2E, Lighthouse not run |
+| 2026-12-01 | `———` (not yet committed) | `main` | D-019 | 3D scenes, photo wall, coverflow, tilt | lib/scene3d, components/three, gallery, sections, images/illustrations | Claude Opus 5.5 | pending | 42 E2E, Lighthouse not run |
+| 2026-12-01 | `———` (not yet committed) | `main` | F-01 to P-21 | Full Phase 0 and Phase 1 site, pending approval | app, content, tests, migration 0001 | Claude Opus 5.5 | pending | §1 ✅, §2 except Lighthouse, §3 partial, §4 not run |
 | 2026-12-01 | `———` (not yet committed) | `main` | DOCS | Added 15 project governance docs from NSH Blueprint | `docs/*.md`, `CLAUDE.md`, `AGENTS.md` | Claude Opus 5.5 | Kushwant KR | n/a (docs only) |
 
 ---

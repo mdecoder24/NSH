@@ -15,7 +15,10 @@
 
 | ID | Date found → fixed | Type | Root cause | Fix (commit) | Prevention added |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| B-001 | 12-01 → 12-01 | Bug | Blank experience coerced to 0 by z.coerce | Preprocess blank to undefined (uncommitted) | Unit test |
+| B-002 | 12-01 → 12-01 | Bug | RHF focused the checkbox group instead of the first invalid field | Focus by page order (uncommitted) | E2E test |
+| B-004 | 12-01 → 12-01 | Bug | 3D reveal and tilt caused 5px sideways scroll on phones | overflow-x-clip on main (uncommitted) | E2E test with motion on |
+| B-003 | 12-01 → 12-01 | Bug | pathLength with non-scaling-stroke cut route lines short | Wipe with clip-path (uncommitted) | — |
 
 ---
 

@@ -47,6 +47,34 @@ Decision: Until a NovaSkillHub brand kit is supplied, tokens use a provisional p
 Action: Replace values in tokens.css when the brand kit arrives; log as D-0xx superseding this.
 D-015 · Separate /become-a-mentor and /join pages instead of one giant contact form
 Why: Mentors and members need different fields; a focused page per intent converts better and gives cleaner data. The general /contact form still exists for everything else with the 9 blueprint interest options.
+D-016 · White canvas everywhere
+Date: 2026-12-01 · Status: Accepted
+Context: Kushwant asked for a white background in the build prompt.
+Decision: canvas and surface tokens are white on every page, header and footer. Depth comes from hairlines, photographs and the card shadow. D-014 colours are used only for type, lines and controls.
+Rejected: tinted or dark section bands.
+Chosen by: human
+D-017 · Route-map visual language
+Date: 2026-12-01 · Status: Proposed (needs sign-off)
+Context: The blueprint asks for graphics that show pillars, people and steps connecting, without excessive decoration.
+Decision: one line colour per pillar (School indigo, Mentorship saffron, SkillUp Circle green, Skill Economy ink). Process and network graphics are drawn as routes and stations.
+Why: the drawings explain connection, use only D-014 colours, and need no extra library.
+Chosen by: Claude Opus 5.5
+D-018 · Bundled photos until Supabase is connected
+Date: 2026-12-01 · Status: Accepted for Phase 1 development
+Decision: the gallery reads Supabase when its env vars exist; otherwise it shows the photos in public/images/activities. Blueprint images 2, 3, 4 and 11 are excluded under the minors rule until the client confirms consent.
+Chosen by: Claude Opus 5.5
+D-019 · Real 3D without a 3D library
+Date: 2026-12-01 · Status: Proposed (3D requested by Kushwant; approach needs sign-off)
+Context: Kushwant asked for a 3D, better-looking site. DEPENDENCIES.md bans `three` as heavy and outside the design brief.
+Decision: a small hand-written WebGL 2 renderer in src/lib/scene3d, fetched only when a scene is on screen. Still renders show with reduced motion, data saver or no WebGL 2. Every scene has a pause control. Photo wall, coverflow and tilting cards use CSS 3D transforms. No new package; tokens.css and CSP unchanged.
+Rejected: `three` (banned), Spline embeds (third-party script), pre-rendered video (heavy).
+Chosen by: human (3D), Claude Opus 5.5 (approach)
+D-020 · Depth and motion system
+Date: 2026-12-01 · Status: Proposed (shadows and animation requested by Kushwant; details need sign-off)
+Context: Kushwant asked for a better UI with shadow effects and animations. ARCHITECTURE section 2 says "subtle scroll reveals only", so this goes further than the original brief.
+Decision: tokens.css gains layered, ink-tinted shadows (card, lift, float, photo, ball). Motion is CSS: scroll-driven entrances, hero entrance, scroll progress line, image parallax, hover and press states. Nothing loops without a pause control, and reduced motion switches all of it off. Browsers without scroll-driven animations show the content at rest.
+Rejected: a page-transition or animation library (not approved, JS budget).
+Chosen by: human (request), Claude Opus 5.5 (details)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy
