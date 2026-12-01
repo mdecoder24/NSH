@@ -75,6 +75,11 @@ Context: Kushwant asked for a better UI with shadow effects and animations. ARCH
 Decision: tokens.css gains layered, ink-tinted shadows (card, lift, float, photo, ball). Motion is CSS: scroll-driven entrances, hero entrance, scroll progress line, image parallax, hover and press states. Nothing loops without a pause control, and reduced motion switches all of it off. Browsers without scroll-driven animations show the content at rest.
 Rejected: a page-transition or animation library (not approved, JS budget).
 Chosen by: human (request), Claude Opus 5.5 (details)
+D-021 · One page structure
+Date: 2026-12-01 · Status: Proposed (better organisation requested by Kushwant; details need sign-off)
+Context: pages ran to 11,500px with no way to see where you are, four card styles and colours that changed without meaning.
+Decision: About and the four pillar pages share one structure: hero, intro strip, then a section map (a route with one stop per section, labels from the blueprint) beside the content. One card grid, one checklist panel, one photo frame, one colour per page. Rules between sections removed. tokens.css: smaller h1/h2 maximum, larger card radius. No copy changed, order unchanged.
+Chosen by: human (request), Claude Opus 5.5 (details)
 Template for new entries
 ## D-0xx · <Decision title>
 - **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-0yy

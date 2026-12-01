@@ -1,41 +1,43 @@
 import type { SectionContent } from "@/content/types";
 import { Section } from "@/components/layout/Section";
-import { Station } from "@/components/ui/Station";
-import { Reveal } from "@/components/ui/Reveal";
+import { CtaButtons } from "@/components/sections/CtaButtons";
+import { SectionHeading } from "@/components/sections/SectionHeading";
+import { lineBg } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
-import { sentences } from "@/lib/sentences";
+import { cn } from "@/lib/cn";
 
 export type StatementSectionProps = {
   content: SectionContent;
   line: RouteLine;
 };
 
-/** One large idea, with its supporting paragraphs offset to the right. */
+/** One idea in a raised panel: heading on the left, its paragraphs on the right. */
 export function StatementSection({ content, line }: StatementSectionProps) {
   return (
     <Section id={content.id} ruled>
-      <Reveal>
-        {content.label !== content.title ? (
-          <p className="mb-5 flex items-center gap-2.5 font-medium text-muted">
-            <Station line={line} />
-            {content.label}
-          </p>
-        ) : null}
-        <h2 className="max-w-5xl text-h1">
-          {sentences(content.title).map((s) => (
-            <span key={s} className="md:block">
-              {s}{" "}
-            </span>
-          ))}
-        </h2>
-        <div className="mt-8 space-y-5 lg:ml-[33%] lg:max-w-2xl">
+      <div className="relative grid gap-6 overflow-hidden rounded-card bg-surface p-6 shadow-lift md:p-10 lg:grid-cols-2 lg:gap-12">
+        <span
+          aria-hidden
+          className={cn("draw-x absolute inset-x-0 top-0 h-1.5", lineBg[line])}
+        />
+        <div>
+          <SectionHeading
+            label={content.label}
+            title={content.title}
+            line={line}
+          />
+          {content.buttons.length ? (
+            <CtaButtons labels={content.buttons} className="mt-8" />
+          ) : null}
+        </div>
+        <div className="space-y-4">
           {content.intro.map((p, i) => (
             <p key={p} className={i === 0 ? "text-lead text-ink" : undefined}>
               {p}
             </p>
           ))}
         </div>
-      </Reveal>
+      </div>
     </Section>
   );
 }

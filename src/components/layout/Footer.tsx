@@ -15,6 +15,7 @@ const more = [
 ];
 
 export function Footer() {
+  const heading = "mb-3 text-h4";
   const link =
     "hover:text-primary text-ink inline-block py-1.5 underline-offset-4 hover:underline";
   return (
@@ -29,7 +30,8 @@ export function Footer() {
           <Wordmark />
           <p className="mt-4 max-w-xs">{site.tagline}</p>
         </div>
-        <nav aria-label="Pillars">
+        <nav aria-label="Our pillars">
+          <h2 className={heading}>Our pillars</h2>
           <ul>
             {pillars.map((p) => (
               <li key={p.href}>
@@ -40,7 +42,8 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="More">
+        <nav aria-label="Explore">
+          <h2 className={heading}>Explore</h2>
           <ul>
             {more.map((m) => (
               <li key={m.href}>
@@ -51,7 +54,10 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <ContactDetails />
+        <div>
+          <h2 className={heading}>Get in Touch</h2>
+          <ContactDetails />
+        </div>
       </Container>
       <Container className="border-t border-line py-6 text-small text-muted">
         © NovaSkillHub

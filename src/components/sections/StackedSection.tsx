@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Section } from "@/components/layout/Section";
 import { CtaButtons } from "@/components/sections/CtaButtons";
 import { FeatureList } from "@/components/sections/FeatureList";
+import { Outro } from "@/components/sections/Outro";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import type { RouteLine } from "@/config/site";
 
@@ -12,7 +13,7 @@ export type StackedSectionProps = {
   children?: ReactNode;
 };
 
-/** Heading above full-width content; outro set as a closing line. */
+/** Heading above full-width content. */
 export function StackedSection({
   content,
   line,
@@ -26,23 +27,16 @@ export function StackedSection({
         intro={content.intro}
         line={line}
       />
-      {content.buttons.length ? (
-        <CtaButtons labels={content.buttons} className="mt-8" />
-      ) : null}
-      <div className="mt-12">
+      <div className="mt-8 grid gap-5">
         {children}
         {content.items.length ? (
           <FeatureList items={content.items} line={line} columns={2} />
         ) : null}
       </div>
-      {content.outro.map((p) => (
-        <p
-          key={p}
-          className="rise mt-10 max-w-3xl text-lead font-medium text-ink"
-        >
-          {p}
-        </p>
-      ))}
+      <Outro lines={content.outro} line={line} />
+      {content.buttons.length ? (
+        <CtaButtons labels={content.buttons} className="mt-8" />
+      ) : null}
     </Section>
   );
 }

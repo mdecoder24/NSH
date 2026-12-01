@@ -11,7 +11,7 @@ import { contact } from "@/content/contact";
 import { ContactForms } from "@/components/forms/ContactForms";
 import { ContactDetails } from "@/components/layout/ContactDetails";
 import { Container } from "@/components/layout/Container";
-import { AudienceGrid } from "@/components/sections/AudienceGrid";
+import { InfoGrid } from "@/components/sections/InfoGrid";
 import { CTABand } from "@/components/sections/CTABand";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { StackedSection } from "@/components/sections/StackedSection";
@@ -27,7 +27,7 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <>
-      <Container className="pt-12 pb-16 md:pt-20 md:pb-24">
+      <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
         <h1 className="max-w-5xl text-h1">
           {sentences(contact.hero.title).map((s) => (
             <span key={s} className="md:block">
@@ -36,7 +36,7 @@ export default function ContactPage() {
           ))}
         </h1>
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-          <div>
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="space-y-4">
               {contact.hero.intro.map((p, i) => (
                 <p
@@ -47,7 +47,7 @@ export default function ContactPage() {
                 </p>
               ))}
             </div>
-            <div className="mt-10 border-t border-line pt-8">
+            <div className="mt-8 rounded-card bg-surface p-6 shadow-card">
               <h2 className="text-h3">{contact.touch.title}</h2>
               {contact.touch.intro.map((p) => (
                 <p key={p} className="mt-2">
@@ -68,9 +68,10 @@ export default function ContactPage() {
           </div>
         </div>
       </Container>
-      <StackedSection content={contact.connect} line="mentorship" />
-      <StackedSection content={contact.partner} line="circle">
-        <AudienceGrid
+      <StackedSection content={contact.connect} line="school" />
+      <StackedSection content={contact.partner} line="school">
+        <InfoGrid
+          line="school"
           cards={contact.partner.cards}
           icons={[
             School,

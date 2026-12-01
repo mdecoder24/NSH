@@ -50,7 +50,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
 
   return (
     <>
-      <div className="hidden gap-16 lg:grid lg:grid-cols-[1fr_1.1fr]">
+      <div className="hidden gap-8 lg:grid lg:grid-cols-[1fr_1.1fr]">
         <div
           role="tablist"
           aria-orientation="vertical"
@@ -111,7 +111,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
             hidden={i !== active}
             className="enter-up self-start rounded-card p-8 shadow-card"
           >
-            <FeatureList items={area.items} line="school" />
+            <FeatureList items={area.items} line="school" bare />
           </div>
         ))}
       </div>
@@ -142,7 +142,7 @@ export function SkillAreaTabs({ areas }: SkillAreaTabsProps) {
                 />
               </summary>
               <div className="pb-6">
-                <FeatureList items={area.items} line="school" />
+                <FeatureList items={area.items} line="school" bare />
               </div>
             </details>
           );

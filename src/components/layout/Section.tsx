@@ -15,10 +15,7 @@ export function Section({ id, children, className, ruled }: SectionProps) {
       id={id}
       className={cn("py-16 md:py-24", ruled && "pt-0 md:pt-0", className)}
     >
-      <Container>
-        {ruled ? <hr className="mb-16 border-line md:mb-24" /> : null}
-        {children}
-      </Container>
+      <Container>{children}</Container>
     </section>
   );
 }

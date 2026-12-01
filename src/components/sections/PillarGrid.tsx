@@ -23,35 +23,37 @@ export function PillarGrid({ text }: PillarGridProps) {
             >
               <Link
                 href={p.href}
-                className="group flex h-full flex-col p-6 md:p-8"
+                className="group grid h-full gap-x-6 p-6 sm:grid-cols-[9.5rem_1fr] sm:items-center xl:grid-cols-[12rem_1fr]"
               >
-                <span className="tilt-pop mx-auto mb-6 block w-4/5 max-w-90">
+                <span className="tilt-pop mx-auto mb-4 block w-40 sm:mb-0 sm:w-full">
                   <Image
                     src={`/images/illustrations/${p.line}.webp`}
                     alt=""
                     width={620}
                     height={620}
-                    sizes="(min-width: 768px) 360px, 80vw"
+                    sizes="200px"
                     className="hop w-full object-contain"
                   />
                 </span>
-                <span className="flex items-center gap-3 font-medium text-muted">
-                  <span
+                <div>
+                  <span className="flex items-center gap-3 font-medium text-muted">
+                    <span
+                      aria-hidden
+                      className={cn("h-2 w-8 rounded-full", lineBg[p.line])}
+                    />
+                    {p.name}
+                  </span>
+                  <h2 className="mt-2 text-h3 transition group-hover:text-primary">
+                    {text[p.line][0]}
+                  </h2>
+                  <p className="mt-2">{text[p.line][1]}</p>
+                  <ArrowRight
+                    size={28}
+                    strokeWidth={1.75}
                     aria-hidden
-                    className={cn("h-2 w-8 rounded-full", lineBg[p.line])}
+                    className="mt-4 text-primary transition group-hover:translate-x-2"
                   />
-                  {p.name}
-                </span>
-                <h2 className="mt-3 text-h2 transition group-hover:text-primary">
-                  {text[p.line][0]}
-                </h2>
-                <p className="mt-4">{text[p.line][1]}</p>
-                <ArrowRight
-                  size={28}
-                  strokeWidth={1.75}
-                  aria-hidden
-                  className="mt-auto box-content pt-6 text-primary transition group-hover:translate-x-2"
-                />
+                </div>
               </Link>
             </Tilt>
           </Reveal>

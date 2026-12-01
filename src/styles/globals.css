@@ -3,7 +3,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 9rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -491,6 +491,14 @@
     .wall-panel:hover > .photo,
     :is(li, a):hover .ball {
       transform: none;
+    }
+  }
+}
+
+@layer base {
+  @media (min-width: 80rem) {
+    html {
+      scroll-padding-top: 6rem;
     }
   }
 }

@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 export type StepFlowProps = { steps: CardContent[]; line: RouteLine };
 
 const cols: Record<number, string> = {
-  5: "lg:grid-cols-5",
+  5: "lg:grid-cols-3",
   6: "lg:grid-cols-3",
 };
 

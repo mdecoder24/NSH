@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { CtaButtons } from "@/components/sections/CtaButtons";
 import { Station } from "@/components/ui/Station";
+import { lineBorder } from "@/config/lines";
 import type { RouteLine } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { sentences } from "@/lib/sentences";
@@ -10,30 +11,16 @@ import { sentences } from "@/lib/sentences";
 export type HeroProps = {
   content: SectionContent;
   line: RouteLine;
-  media?: ReactNode;
-  /** "beside" places media in the right column, "below" runs it full width. */
-  layout?: "beside" | "below";
-  size?: "display" | "h1";
+  media: ReactNode;
+  /** Paragraphs kept beside the media; the rest run in a strip below. */
   lead?: number;
 };
 
-export function Hero({
-  content,
-  line,
-  media,
-  layout = "beside",
-  size = "h1",
-  lead = 1,
-}: HeroProps) {
-  const beside = layout === "beside";
+export function Hero({ content, line, media, lead = 1 }: HeroProps) {
+  const rest = content.intro.slice(lead);
   return (
-    <Container className="pt-12 pb-16 md:pt-20 md:pb-24">
-      <div
-        className={cn(
-          beside &&
-            "grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16",
-        )}
-      >
+    <Container className="pt-10 pb-16 md:pt-14 md:pb-20">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
         <div>
           {content.label !== content.title ? (
             <p className="mb-5 flex items-center gap-2.5 font-medium text-muted">
@@ -41,12 +28,7 @@ export function Hero({
               {content.label}
             </p>
           ) : null}
-          <h1
-            className={cn(
-              "max-w-5xl",
-              size === "display" ? "text-display" : "text-h1",
-            )}
-          >
+          <h1 className="text-h1">
             {sentences(content.title).map((s, i) => (
               <span
                 key={s}
@@ -57,32 +39,36 @@ export function Hero({
               </span>
             ))}
           </h1>
-          <div
-            className={cn(
-              "enter-up mt-8 max-w-2xl space-y-4",
-              !beside && "md:max-w-5xl md:columns-2 md:gap-12 md:space-y-0",
-            )}
-          >
-            {content.intro.map((p, i) => (
-              <p
-                key={p}
-                className={cn(
-                  i < lead && "text-lead text-ink",
-                  !beside && "break-inside-avoid md:pb-4",
-                )}
-              >
+          <div className="enter-up mt-6 max-w-xl space-y-4">
+            {content.intro.slice(0, lead).map((p) => (
+              <p key={p} className="text-lead text-ink">
                 {p}
               </p>
             ))}
           </div>
           {content.buttons.length ? (
-            <CtaButtons labels={content.buttons} className="enter-up mt-9" />
+            <CtaButtons labels={content.buttons} className="enter-up mt-8" />
           ) : null}
         </div>
-        {media ? (
-          <div className={cn("enter-scale", !beside && "mt-14")}>{media}</div>
-        ) : null}
+        <div className="enter-scale mx-auto w-full max-w-lg lg:max-w-none">
+          {media}
+        </div>
       </div>
+      {rest.length ? (
+        <div
+          className={cn(
+            "mt-10 grid gap-x-10 gap-y-6 md:grid-cols-2",
+            rest.length === 3 && "lg:grid-cols-3",
+            rest.length > 3 && "md:[&>p:last-child:nth-child(odd)]:col-span-2",
+          )}
+        >
+          {rest.map((p) => (
+            <p key={p} className={cn("border-l-4 pl-5", lineBorder[line])}>
+              {p}
+            </p>
+          ))}
+        </div>
+      ) : null}
     </Container>
   );
 }

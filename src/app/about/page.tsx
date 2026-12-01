@@ -11,12 +11,12 @@ import {
 import { about } from "@/content/about";
 import { Photo } from "@/components/gallery/Photo";
 import { Section } from "@/components/layout/Section";
-import { AudienceGrid } from "@/components/sections/AudienceGrid";
 import { audienceIcons } from "@/components/sections/audienceIcons";
+import { RailPage } from "@/components/layout/RailPage";
+import { InfoGrid } from "@/components/sections/InfoGrid";
 import { CTABand } from "@/components/sections/CTABand";
 import { EcosystemGraphic } from "@/components/sections/EcosystemGraphic";
 import { Hero } from "@/components/sections/Hero";
-import { IconCardGrid } from "@/components/sections/IconCardGrid";
 import { SplitSection } from "@/components/sections/SplitSection";
 import { StackedSection } from "@/components/sections/StackedSection";
 import { StatementSection } from "@/components/sections/StatementSection";
@@ -51,18 +51,17 @@ export default function AboutPage() {
       <Hero
         content={about.intro}
         line="school"
-        layout="below"
         media={
           <Photo
             className="drift"
             item={photos.classroom}
             priority
-            ratio="aspect-[4/3] md:aspect-[9/4]"
+            ratio="aspect-[4/3]"
             sizes="(min-width: 1280px) 1232px, 100vw"
           />
         }
       />
-      <Section>
+      <Section ruled>
         <EcosystemGraphic
           summaries={{
             school: school.hero.label,
@@ -72,56 +71,73 @@ export default function AboutPage() {
           }}
         />
       </Section>
-      <StatementSection content={about.vision} line="school" />
-      <SplitSection
-        content={about.mission}
+      <RailPage
         line="school"
-        media={
-          <Photo
-            className="drift"
-            item={photos.interaction}
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            ratio="aspect-video"
-          />
-        }
-      />
-      <StackedSection content={about.objectives} line="mentorship">
-        <IconCardGrid
-          cards={about.objectives.cards}
-          icons={icons}
-          line="mentorship"
+        sections={[
+          about.vision,
+          about.mission,
+          about.objectives,
+          about.philosophy,
+          about.approach,
+          about.serve,
+          about.longTerm,
+        ]}
+      >
+        <StatementSection content={about.vision} line="school" />
+        <SplitSection
+          content={about.mission}
+          line="school"
+          media={
+            <Photo
+              className="drift"
+              item={photos.interaction}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              ratio="aspect-[3/2] md:aspect-[2/1]"
+            />
+          }
         />
-      </StackedSection>
-      <SplitSection
-        content={about.philosophy}
-        line="mentorship"
-        media={
-          <Photo
-            className="drift"
-            item={photos.lecture}
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            ratio="aspect-[2/1]"
+        <StackedSection content={about.objectives} line="school">
+          <InfoGrid
+            cards={about.objectives.cards}
+            icons={icons}
+            line="school"
           />
-        }
-      />
-      <StackedSection content={about.approach} line="circle">
-        <StepFlow steps={about.approach.cards} line="circle" />
-      </StackedSection>
-      <StackedSection content={about.serve} line="circle">
-        <AudienceGrid cards={about.serve.cards} icons={audienceIcons} />
-      </StackedSection>
-      <SplitSection
-        content={about.longTerm}
-        line="economy"
-        media={
-          <Photo
-            className="drift"
-            item={photos.auditorium}
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            ratio="aspect-[4/3]"
+        </StackedSection>
+        <SplitSection
+          content={about.philosophy}
+          line="school"
+          media={
+            <Photo
+              className="drift"
+              item={photos.lecture}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              ratio="aspect-[3/2] md:aspect-[2/1]"
+            />
+          }
+        />
+        <StackedSection content={about.approach} line="school">
+          <StepFlow steps={about.approach.cards} line="school" />
+        </StackedSection>
+        <StackedSection content={about.serve} line="school">
+          <InfoGrid
+            cards={about.serve.cards}
+            icons={audienceIcons}
+            line="school"
           />
-        }
-      />
+        </StackedSection>
+        <SplitSection
+          content={about.longTerm}
+          line="school"
+          media={
+            <Photo
+              className="drift"
+              item={photos.auditorium}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              ratio="aspect-[3/2] md:aspect-[2/1]"
+            />
+          }
+        />
+      </RailPage>
       <CTABand
         content={about.belief}
         line="school"

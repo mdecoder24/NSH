@@ -27,7 +27,7 @@ export function SectionHeading({
       ) : null}
       <h2 className="text-h2">{title}</h2>
       {intro.map((p) => (
-        <p key={p} className="mt-5">
+        <p key={p} className="mt-4">
           {p}
         </p>
       ))}

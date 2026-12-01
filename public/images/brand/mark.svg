@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="405 85 600 600">
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2F86D6"/><stop offset=".55" stop-color="#1F5FB0"/><stop offset="1" stop-color="#0E2F6B"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#5DB9F2"/><stop offset=".45" stop-color="#2B84D6"/><stop offset="1" stop-color="#17509F"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#1A57A6"/><stop offset="1" stop-color="#0B2557"/></linearGradient>
+<linearGradient id="d" x1="1" y1="0" x2=".2" y2="1"><stop stop-color="#9CCBF3"/><stop offset=".3" stop-color="#3B86D8"/><stop offset="1" stop-color="#1B559F"/></linearGradient>
+<linearGradient id="e" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#FFCB3D"/><stop offset="1" stop-color="#F08A12"/></linearGradient>
+<radialGradient id="f" cx=".4" cy=".3" r=".8"><stop stop-color="#4FB0EE"/><stop offset="1" stop-color="#1F6FC0"/></radialGradient>
+<mask id="m" maskUnits="userSpaceOnUse" x="400" y="80" width="620" height="620"><rect x="400" y="80" width="620" height="620" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="24" stroke-linecap="round"><path d="M552 493 514 589 628 583Z" fill="none"/><path d="M514 589 449 635"/><circle cx="552" cy="493" r="27"/><circle cx="514" cy="589" r="19"/><circle cx="628" cy="583" r="31"/><circle cx="449" cy="635" r="32"/></g></mask>
+</defs>
+<g mask="url(#m)">
+<path d="M462 219H576V662H456V225Q456 219 462 219Z" fill="url(#a)"/>
+<path d="M577 388 772 650 835 661H772L577 396Z" fill="url(#c)"/>
+<path d="M577 388 768 655Q772 661 780 661H850L590 330Z" fill="url(#c)"/>
+<path d="M462 219H590Q597 219 601 224L929 660H835Q826 660 820 652L577 342C556 285 520 236 462 219Z" fill="url(#b)"/>
+</g>
+<path d="M698 344C792 350 886 304 932 196C944 296 880 372 784 470L768 448C778 402 752 362 698 344Z" fill="url(#d)"/>
+<circle cx="773" cy="278" r="44" fill="url(#f)"/>
+<path d="M929 334V657L847 547V447C884 412 910 374 929 334Z" fill="url(#e)"/>
+<polygon points="935.4,100.0 949.1,139.6 990.8,143.8 957.4,169.0 966.3,209.9 932.0,186.0 895.8,207.1 908.0,167.0 876.7,139.2 918.6,138.4" fill="url(#e)" stroke="#FFC233" stroke-width="5" stroke-linejoin="round"/>
+<g fill="none" stroke="#3FA0E6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M552 493 514 589 628 583Z"/><path d="M514 589 449 635"/></g>
+<g fill="url(#f)"><circle cx="552" cy="493" r="27"/><circle cx="514" cy="589" r="19"/><circle cx="628" cy="583" r="31"/><circle cx="449" cy="635" r="32"/></g>
+</svg>

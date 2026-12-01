@@ -10,7 +10,7 @@ import { PhotoWall } from "@/components/gallery/PhotoWall";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ArrowLink } from "@/components/sections/ArrowLink";
-import { AudienceGrid } from "@/components/sections/AudienceGrid";
+import { InfoGrid } from "@/components/sections/InfoGrid";
 import { audienceIcons } from "@/components/sections/audienceIcons";
 import { CTABand } from "@/components/sections/CTABand";
 import { EcosystemGraphic } from "@/components/sections/EcosystemGraphic";
@@ -50,7 +50,7 @@ export default async function HomePage() {
   const gallery = await getGallery();
   return (
     <>
-      <Container className="grid items-center gap-x-8 gap-y-6 pt-10 md:pt-14 lg:grid-cols-[1.1fr_1fr]">
+      <Container className="grid items-center gap-x-8 gap-y-6 pt-10 md:pt-14 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <h1 className="text-h1">
             {sentences(about.intro.title).map((s, i) => (
@@ -91,7 +91,7 @@ export default async function HomePage() {
       />
 
       <Section>
-        <h2 className="rise mb-14 max-w-4xl text-h2">{about.intro.intro[5]}</h2>
+        <h2 className="rise mb-12 max-w-4xl text-h2">{about.intro.intro[5]}</h2>
         <EcosystemGraphic summaries={summaries} />
       </Section>
 
@@ -101,7 +101,7 @@ export default async function HomePage() {
 
       <Section ruled>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading title="Our Activities & Impact" line="mentorship" />
+          <SectionHeading title="Our Activities & Impact" line="school" />
           <ArrowLink href="/activities">Activities</ArrowLink>
         </div>
         <ActivityCarousel items={gallery} label="Our Activities & Impact" />
@@ -112,10 +112,14 @@ export default async function HomePage() {
           label={about.serve.label}
           title={about.serve.title}
           intro={about.serve.intro}
-          line="circle"
-          className="mb-12"
+          line="school"
+          className="mb-8"
         />
-        <AudienceGrid cards={about.serve.cards} icons={audienceIcons} />
+        <InfoGrid
+          line="school"
+          cards={about.serve.cards}
+          icons={audienceIcons}
+        />
       </Section>
 
       <CTABand

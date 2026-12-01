@@ -1,13 +1,5 @@
 import type { RouteLine } from "@/config/site";
 
-/** Order used when a list cycles through the four colours. */
-export const lineCycle: RouteLine[] = [
-  "school",
-  "mentorship",
-  "circle",
-  "economy",
-];
-
 export const lineText: Record<RouteLine, string> = {
   school: "text-primary",
   mentorship: "text-accent",
